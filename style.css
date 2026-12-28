@@ -345,16 +345,13 @@ button:not(:disabled):hover,
 .scroll {
     position: absolute;
     right: var(--gutter);
-    bottom: 2.8vw;
+    bottom: 24px;
     min-height: 44px;
     display: flex;
     align-items: center;
     gap: 9px;
     color: var(--muted);
     font-size: 16px;
-}
-.home-hero .scroll {
-    bottom: clamp(4px, 2.25cqh, 30px);
 }
 /* Kleiner Beschreibungstext oben links im Startseiten-Hero. */
 .tagline {
@@ -790,11 +787,11 @@ button:not(:disabled):hover,
     /* Navigation und Footer für die schmalere Bildschirmbreite anpassen. */
     .dock {
         width: min(440px, calc(100% - 2 * var(--gutter)));
-        font-size: clamp(11px, 3.24vw, 13px);
+        font-size: 12px;
     }
     .dock a,
     .dock button {
-        padding-inline: clamp(6px, 2.5vw, 12px);
+        padding-inline: 8px;
         min-width: 44px;
     }
     .footer {

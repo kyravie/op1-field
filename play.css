@@ -145,7 +145,7 @@ input[type="range"]::-moz-range-thumb {
     border-radius: 4px;
     background: #101012;
     color: white;
-    font-size: clamp(9px, 0.68vw, 13px);
+    font-size: 11px;
     font-weight: 500;
     padding: 0.9vw 1vw;
 }
@@ -160,7 +160,7 @@ input[type="range"]::-moz-range-thumb {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     width: 80%;
     gap: 1.6vw;
-    font-size: clamp(10px, 0.79vw, 14px);
+    font-size: 12px;
     font-weight: 600;
 }
 .knob {
@@ -169,7 +169,7 @@ input[type="range"]::-moz-range-thumb {
     justify-items: center;
     gap: 4px;
 }
-/* Runder Drehregler: Mausbewegung nach oben/unten und direkte Touch-Bedienung. */
+/* Runder Regler zeigt den eingestellten Wert an. */
 .dial {
     position: relative;
     align-self: start;
@@ -178,8 +178,6 @@ input[type="range"]::-moz-range-thumb {
     border-radius: 50%;
     background: #101012;
     margin-bottom: 5px;
-    cursor: ns-resize;
-    touch-action: none;
 }
 /* Individuelle Farben der Drehregler für Filter, Attack und Release. */
 .knob[for="filter"] .dial {
@@ -198,7 +196,7 @@ input[type="range"]::-moz-range-thumb {
     inset: 0;
     pointer-events: none;
     background: linear-gradient(white, white) center 15% /
-        clamp(2px, 0.2vw, 3px) 26% no-repeat;
+        2px 26% no-repeat;
     transform: rotate(var(--angle, 0deg));
 }
 /* Bedienfläche der Slider vergrössern und ihre Farben im Dark Mode anpassen. */
@@ -241,7 +239,7 @@ input[type="range"]::-moz-range-thumb {
     outline-color: #101012;
 }
 .transport img {
-    width: clamp(15px, 1.3vw, 26px);
+    width: 20px;
 }
 /* Aktive Transport- und Wellenform-Buttons grün hervorheben. */
 .instrument :is(.pill, .round)[aria-pressed="true"] {
@@ -252,7 +250,7 @@ input[type="range"]::-moz-range-thumb {
     width: 7.7vw;
     padding: 0 6px;
     gap: 4px;
-    font-size: clamp(9px, 0.66vw, 13px);
+    font-size: 10px;
 }
 .waves img {
     width: 12px;
@@ -274,7 +272,7 @@ input[type="range"]::-moz-range-thumb {
 }
 .key {
     color: #101012;
-    font-size: clamp(8px, 0.66vw, 12px);
+    font-size: 10px;
     min-width: 0;
     position: relative;
     border: 1px solid var(--case-line);
@@ -468,7 +466,6 @@ input[type="range"]::-moz-range-thumb {
         grid-column: 1/-1;
         grid-template-columns: repeat(4, 1fr);
         gap: 3px;
-        font-size: 12px;
     }
     .dial {
         width: clamp(28px, 12vw, 48px);
@@ -486,22 +483,18 @@ input[type="range"]::-moz-range-thumb {
         gap: 3px;
     }
     .transport {
-        grid-template-columns: repeat(6, 1fr);
+        grid-template-columns: repeat(5, 1fr);
         justify-items: center;
     }
     .instrument .round {
         width: 100%;
         max-width: 44px;
     }
-    .transport img {
-        width: 20px;
-    }
     .waves {
         grid-template-columns: repeat(4, 1fr);
     }
     .waves .pill {
         width: 100%;
-        font-size: clamp(8px, 2.4vw, 11px);
         gap: 2px;
         padding: 0 3px;
     }

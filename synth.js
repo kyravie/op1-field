@@ -6,7 +6,6 @@ const loopButton = document.getElementById('loop-toggle');
 const playButton = document.getElementById('synth-play');
 const stopButton = document.getElementById('synth-stop');
 const recordButton = document.getElementById('synth-record');
-const exportButton = document.getElementById('synth-export');
 const loopStatus = document.getElementById('loop-status');
 const audioTest = document.getElementById('audio-test');
 const keys = [...document.querySelectorAll('.key')];
@@ -15,6 +14,7 @@ const stepButtons = document.querySelectorAll('.step');
 const pitchNames = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
 const waveNames = {sine: '01', triangle: '02', sawtooth: '03', square: '04'};
 const settings = {};
+// Ein Step ist eine MIDI-Note oder null (Pause).
 const steps = [60, null, null, null, 65, null, null, null, 74, null, null, null, 64, null, null, null];
 
 let wave = 'sine';
@@ -23,8 +23,8 @@ let octave = 0;
 let tempo = 120;
 let timer;
 let transport = 'idle';
-let loopRequest = 0; // Ignore playback requests after stop.
-let recordIndex = null; // null means recording is off.
+let loopRequest = 0; // Alte Start-Anfragen nach dem Stoppen ignorieren.
+let recordIndex = null; // null bedeutet: Aufnahme aus.
 let context;
 let master;
 
@@ -42,10 +42,11 @@ function showPatch() {
     showStatus(`SYNTH / ${waveNames[wave]}`);
 }
 
+// Browser-Audio erst nach einer Benutzeraktion starten.
 async function startAudio(action) {
     try {
         if (!context) {
-            // Enable music playback on mobile.
+            // Audio auf Mobilgeräten aktivieren.
             if (navigator.audioSession) {
                 try { navigator.audioSession.type = 'playback'; } catch {}
             }
@@ -65,6 +66,7 @@ async function startAudio(action) {
     }
 }
 
+// Erzeugt einen Ton mit Oszillator, Filter und Lautstärkenverlauf.
 function scheduleNote(audio, output, note, start, length) {
     const oscillator = audio.createOscillator();
     const filter = audio.createBiquadFilter();
@@ -168,14 +170,13 @@ waveButtons.forEach(button => button.addEventListener('click', () => {
     showPatch();
 }));
 
+// Slider ändern die Klangwerte und drehen die Anzeige.
 document.querySelectorAll('.knob input').forEach(input => {
     const parameter = input.id;
     const control = input.closest('label');
     const output = control.querySelector('.knob-value');
-    const dial = control.querySelector('.dial');
     const min = Number(input.min);
     const max = Number(input.max);
-    let drag;
 
     function update() {
         const value = input.valueAsNumber;
@@ -196,20 +197,6 @@ document.querySelectorAll('.knob input').forEach(input => {
     }
     input.addEventListener('input', update);
     update();
-
-    dial.addEventListener('pointerdown', event => {
-        if (event.button !== 0 || !event.isPrimary) return;
-        event.preventDefault();
-        input.focus({preventScroll: true});
-        dial.setPointerCapture(event.pointerId);
-        drag = {y: event.clientY, start: input.valueAsNumber};
-    });
-    dial.addEventListener('pointermove', event => {
-        if (!drag || !dial.hasPointerCapture(event.pointerId)) return;
-        input.valueAsNumber = drag.start + (drag.y - event.clientY) * (max - min) / 160;
-        update();
-    });
-    dial.addEventListener('lostpointercapture', () => { drag = undefined; });
 });
 
 volumeControl.addEventListener('input', () => {
@@ -233,11 +220,12 @@ stepButtons.forEach((button, index) => button.addEventListener('click', () => {
     updateSteps();
 }));
 
-// Length of one sixteenth note in seconds.
+// Dauer einer Sechzehntelnote in Sekunden.
 function stepDuration() {
     return 15 / tempo;
 }
 
+// Spielt einen Step und springt danach zum nächsten.
 function playStep(stepIndex = 0) {
     stepButtons.forEach((button, index) => button.classList.toggle('is-current', index === stepIndex));
     const note = steps[stepIndex];
@@ -309,77 +297,6 @@ function changeTempo(delta) {
 }
 document.getElementById('slower').addEventListener('click', () => changeTempo(-5));
 document.getElementById('faster').addEventListener('click', () => changeTempo(5));
-
-function createWav(samples, rate) {
-    const data = new DataView(new ArrayBuffer(44 + samples.length * 2));
-    // The WAV header contains the file format and sample rate.
-    const writeText = (offset, text) => {
-        for (let i = 0; i < text.length; i += 1) data.setUint8(offset + i, text.charCodeAt(i));
-    };
-    writeText(0, 'RIFF');
-    data.setUint32(4, data.byteLength - 8, true);
-    writeText(8, 'WAVEfmt ');
-    data.setUint32(16, 16, true);
-    data.setUint16(20, 1, true);
-    data.setUint16(22, 1, true);
-    data.setUint32(24, rate, true);
-    data.setUint32(28, rate * 2, true);
-    data.setUint16(32, 2, true);
-    data.setUint16(34, 16, true);
-    writeText(36, 'data');
-    data.setUint32(40, samples.length * 2, true);
-    samples.forEach((sample, i) => {
-        data.setInt16(44 + i * 2, Math.round(Math.max(-1, Math.min(1, sample)) * 32767), true);
-    });
-    return new Blob([data], {type: 'audio/wav'});
-}
-
-exportButton.addEventListener('click', async () => {
-    if (!hasNotes()) {
-        showStatus('ADD A NOTE TO EXPORT');
-        loopStatus.textContent = 'Add a note to the loop before exporting it.';
-        return;
-    }
-    exportButton.disabled = true;
-    showStatus('RENDERING WAV…');
-    loopStatus.textContent = 'Preparing WAV download…';
-    try {
-        const rate = 44100;
-        const repeats = 4;
-        const stepLength = stepDuration();
-        const loopDuration = stepLength * steps.length;
-        const noteDuration = 0.1;
-        const tail = Math.max(noteDuration, settings.attack) + settings.release;
-        const duration = repeats * loopDuration + tail;
-
-        const offline = new OfflineAudioContext(1, Math.ceil(duration * rate), rate);
-        const output = offline.createGain();
-        output.gain.value = Number(volumeControl.value) * 0.48;
-        output.connect(offline.destination);
-
-        for (let repeat = 0; repeat < repeats; repeat++) {
-            steps.forEach((note, index) => {
-                if (note !== null) {
-                    scheduleNote(offline, output, note, repeat * loopDuration + index * stepLength, noteDuration);
-                }
-            });
-        }
-        const result = await offline.startRendering();
-        const url = URL.createObjectURL(createWav(result.getChannelData(0), rate));
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'op1-field-loop.wav';
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showStatus('WAV / READY');
-        loopStatus.textContent = 'WAV download started.';
-    } catch {
-        showStatus('WAV EXPORT FAILED');
-        loopStatus.textContent = 'The WAV could not be created. Try downloading it again.';
-    } finally {
-        exportButton.disabled = false;
-    }
-});
 
 updateSteps();
 updateTransportButtons();
