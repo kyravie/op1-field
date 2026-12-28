@@ -85,6 +85,7 @@ button {
     --muted: #595959;
     --accent: #b3ff00;
     --gutter: 4vw;
+    --header-height: 80px;
 }
 /* Ersetzt die Farbvariablen, sobald der Dark Mode am HTML-Element aktiviert ist. */
 :root[data-theme="dark"] {
@@ -105,7 +106,7 @@ body {
     background: var(--page);
     color: var(--ink);
     font:
-        300 clamp(1rem, 1.2vw, 1.4rem) / 1.5 Plex,
+        300 18px / 1.5 Plex,
         monospace;
 }
 /* Der Seiteninhalt scrollt separat; die Navigation bleibt dabei sichtbar. */
@@ -220,26 +221,23 @@ button:not(:disabled):hover,
 
 /* Header, Navigation und Footer: gemeinsames Layout für alle Unterseiten. */
 .header {
-    height: var(--header-height, clamp(64px, 5.3vw, 108px));
+    height: var(--header-height);
     display: flex;
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid var(--ink);
 }
-/* Flexible Headerhöhe für Startseite, Play und About Me; dieselbe Höhe nutzen die Hero-Bereiche. */
-.page-home, .page-play, .page-about {
-    --header-height: clamp(64px, 5.29vw, 108px);
-}
 
 .brand {
-    font-size: clamp(1rem, 1.653vw, 2rem);
+    font-size: 24px;
     font-weight: 400;
 }
 /* Zentrierte Navigationsleiste unten, mit Abstand zum Bildschirmrand. */
 .dock {
     grid-area: 2 / 1;
     justify-self: center;
-    width: min(560px, calc(100% - 48px));
+    width: 90%;
+    max-width: 560px;
     margin-block: 8px max(10px, env(safe-area-inset-bottom));
     padding: 5px 4px;
     border: 1px solid var(--line);
@@ -299,7 +297,7 @@ button:not(:disabled):hover,
     isolation: isolate;
     overflow: hidden;
     container-type: size;
-    height: max(0px, calc(100cqh - var(--header-height)));
+    height: calc(100cqh - var(--header-height));
 }
 /* Gemeinsame Schriftgestaltung der grossen Überschriften. */
 .display-title {
@@ -357,15 +355,15 @@ button:not(:disabled):hover,
 .tagline {
     position: absolute;
     z-index: 1;
-    top: clamp(12px, 7cqh, 69px);
+    top: 6%;
     left: var(--gutter);
-    font-size: clamp(16px, 1.52vw, 26px);
+    font-size: 22px;
     letter-spacing: 0.03em;
 }
 /* Grosser OP–1-Schriftzug, horizontal zentriert und an die Hero-Grösse angepasst. */
 .device-title {
     position: absolute;
-    bottom: max(6%, 48px);
+    bottom: 8%;
     left: 50%;
     translate: -50%;
     font-size: min(29.5cqw, 65cqh);
@@ -380,7 +378,7 @@ button:not(:disabled):hover,
     left: 50%;
     top: 38%;
     translate: -50% -50%;
-    rotate: -8.14deg;
+    rotate: -8deg;
 }
 .hero-device img {
     width: 100%;
@@ -393,7 +391,7 @@ button:not(:disabled):hover,
     position: relative;
 }
 .components h2 {
-    font-size: clamp(30px, 5.16vw, 104px);
+    font-size: 64px;
 }
 /* Gerätegrafik absolut innerhalb des Components-Bereichs positionieren. */
 .diagram {
@@ -455,7 +453,7 @@ button:not(:disabled):hover,
 }
 .annotation-meter::after {
     left: auto;
-    right: calc(100% + 1vw);
+    right: 110%;
     top: 0.8vw;
     width: 3.1vw;
     height: 1px;
@@ -471,13 +469,13 @@ button:not(:disabled):hover,
     padding-bottom: 4vw;
 }
 .modes h2 {
-    font-size: clamp(30px, 3.175vw, 55px);
+    font-size: 44px;
     line-height: 1.25;
     margin-bottom: 2.5vw;
 }
 .modes-grid {
     display: grid;
-    grid-template-columns: 1fr 0.965fr;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
     gap: 5vw;
 }
@@ -496,11 +494,11 @@ button:not(:disabled):hover,
     left: -5.44%;
     top: -100.84%;
 }
-/* Ring markiert den gewählten Modus; die CSS-Variable bestimmt seine horizontale Position. */
+/* Ring markiert den gewählten Modus. */
 .ring {
     position: absolute;
     width: 21.05%;
-    left: var(--ring-left, 3.07%);
+    left: 3.07%;
     top: 30.63%;
     pointer-events: none;
 }
@@ -519,13 +517,12 @@ button:not(:disabled):hover,
     margin-top: 16px;
 }
 .mode-description h3 {
-    font-size: clamp(22px, 2.116vw, 38px);
+    font-size: 30px;
     margin-bottom: 12px;
 }
 /* Moduswahl: Radio-Buttons als klickbare Flächen, ohne sichtbaren Radiokreis. */
 .mode-tabs .pill {
     padding-inline: 4px;
-    min-height: clamp(44px, 3.2vw, 64px);
     position: relative;
 }
 .mode-input {
@@ -567,10 +564,9 @@ button:not(:disabled):hover,
     outline-offset: 3px;
 }
 /* Verschiebt den Ring auf dem Gerätebild passend zur Moduswahl. */
-.modes:has(#mode-synth:checked) .ring { --ring-left: 3.07%; }
-.modes:has(#mode-drum:checked) .ring { --ring-left: 27.77%; }
-.modes:has(#mode-tape:checked) .ring { --ring-left: 52.47%; }
-.modes:has(#mode-mixer:checked) .ring { --ring-left: 77.17%; }
+.modes:has(#mode-drum:checked) .ring { left: 27.77%; }
+.modes:has(#mode-tape:checked) .ring { left: 52.47%; }
+.modes:has(#mode-mixer:checked) .ring { left: 77.17%; }
 
 /* Startseite – Vorschau: Text und Button zum Playground rechts ausrichten. */
 .preview {
@@ -582,43 +578,42 @@ button:not(:disabled):hover,
     text-align: right;
 }
 .preview h2 {
-    font-size: clamp(24px, 2.976vw, 52px);
+    font-size: 36px;
     letter-spacing: 0.03em;
 }
 .preview .pill {
-    font-size: clamp(18px, 2.447vw, 42px);
+    font-size: 30px;
     padding: 0.5vw 2.4vw;
     line-height: 1.55;
 }
 
 /* About Me – Hero: Schriftzüge und Portrait relativ zur Breite und Höhe des Hero-Bereichs platzieren. */
 .about-title,
-.about-me,
-.portrait {
+.about-me {
     position: absolute;
+    font-size: min(34cqw, 56.5cqh);
 }
 .about-title {
     left: -11.666%;
-    top: max(-2cqw, -3.3cqh);
-    font-size: min(34cqw, 56.5cqh);
+    top: -2%;
     scale: 0.93 1;
     transform-origin: left;
 }
 .about-me {
     left: 50.88%;
     top: min(26cqw, 43.5cqh);
-    font-size: min(34cqw, 56.5cqh);
     scale: 0.88 1;
     transform-origin: left;
 }
 /* Portrait neben dem Schriftzug positionieren, proportional zuschneiden und abrunden. */
 .portrait {
-    left: max(var(--gutter), calc(51% - min(50cqw, 84cqh)));
+    position: absolute;
+    right: 50%;
     top: min(32cqw, 54cqh);
     width: min(45cqw, 75.5cqh);
     aspect-ratio: 681/411;
     object-fit: cover;
-    border-radius: min(4cqw, 6.6cqh);
+    border-radius: 9% / 15%;
 }
 /* About Me – Biografie: zweispaltiges Raster für Name und Beschreibungstext. */
 .bio {
@@ -630,7 +625,7 @@ button:not(:disabled):hover,
 }
 /* Schriftgestaltung der persönlichen Angaben; Abstand zwischen Textabsätzen. */
 .identity h2 {
-    font-size: clamp(18px, 1.72vw, 31px);
+    font-size: 26px;
     font-weight: 500;
 }
 .identity p {
@@ -648,13 +643,14 @@ button:not(:disabled):hover,
     padding-block: 3vw;
 }
 .notice-title h1 {
-    font-size: clamp(38px, 5.29vw, 90px);
+    font-size: 64px;
     line-height: 1.2;
     font-weight: 700;
 }
 /* Textbreite begrenzen, Spalte zentrieren und Absätze gliedern. */
 .notice-body {
-    width: min(55.56vw, 55rem);
+    width: 60%;
+    max-width: 880px;
     margin: 0 auto;
     padding-block: 3vw;
 }
@@ -676,10 +672,10 @@ button:not(:disabled):hover,
     position: fixed;
     inset: 110px var(--gutter) auto auto;
     margin: 0;
-    width: min(500px, calc(100% - 60px));
-    max-height: calc(100% - 140px);
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
     padding: 32px;
-    min-height: min(520px, calc(100% - 140px));
     border: none;
     background: var(--accent);
     color: #101010;
@@ -757,36 +753,29 @@ button:not(:disabled):hover,
 @media (max-width: 900px) {
     /* Kleinere Skalierung und seitliche Abstände für Smartphones. */
     :root {
-        --gutter: clamp(16px, 6vw, 24px);
+        --gutter: 24px;
+        --header-height: 112px;
     }
     body {
         font-size: 14px;
     }
     /* Header und Schriftzug für kleine Bildschirme anpassen. */
     .header {
-        height: var(--header-height, 138px);
         align-items: flex-end;
         padding-bottom: 16px;
         border: 0;
-    }
-    :is(.page-home, .page-play, .page-about) {
-        --header-height: clamp(64px, 16dvh, 138px);
-    }
-    :is(.page-home, .page-play, .page-about) .header {
-        padding-bottom: clamp(8px, 2dvh, 16px);
     }
     .brand {
         font-size: 14px;
         line-height: 1.45;
         font-weight: 300;
-        margin-bottom: 1px;
-    }
+        }
     .brand span {
         display: block;
     }
     /* Navigation und Footer für die schmalere Bildschirmbreite anpassen. */
     .dock {
-        width: min(440px, calc(100% - 2 * var(--gutter)));
+        max-width: 440px;
         font-size: 12px;
     }
     .dock a,
@@ -822,7 +811,7 @@ button:not(:disabled):hover,
         padding-bottom: 24px;
     }
     .components h2 {
-        font-size: clamp(28px, 10.5vw, 68px);
+        font-size: 32px;
     }
     .diagram {
         position: relative;
@@ -900,7 +889,7 @@ button:not(:disabled):hover,
         display: grid;
         align-content: center;
         justify-items: start;
-        gap: clamp(8px, 4cqh, 36px);
+        gap: 24px;
         padding-inline: var(--gutter);
     }
     .about-hero h1 {
@@ -913,11 +902,12 @@ button:not(:disabled):hover,
     }
     .about-title {
         order: 0;
-        font-size: min(22vw, 18cqh, 150px);
+        font-size: min(22vw, 18cqh);
         scale: 1.04 1;
     }
     .portrait {
-        width: min(100%, 65cqh);
+        width: 100%;
+        max-width: 65cqh;
         order: 1;
         aspect-ratio: 354/267;
         border-radius: 24px;
@@ -925,7 +915,7 @@ button:not(:disabled):hover,
     .about-me {
         order: 2;
         justify-self: end;
-        font-size: min(24vw, 18cqh, 150px);
+        font-size: min(24vw, 18cqh);
         scale: 1.1 1;
         transform-origin: right;
     }
@@ -944,7 +934,7 @@ button:not(:disabled):hover,
         padding-block: 26px;
     }
     .notice-title h1 {
-        font-size: clamp(31px, 10.4vw, 46px);
+        font-size: 36px;
     }
     .notice-body {
         width: auto;
@@ -958,14 +948,26 @@ button:not(:disabled):hover,
         inset: 0;
         margin: auto;
         padding: 24px;
-        width: min(500px, calc(100% - 32px));
-        max-height: calc(100% - 32px);
+        max-height: 90vh;
     }
     .contact form {
         gap: 14px;
     }
     .contact-head h2 {
         font-size: 22px;
+    }
+}
+
+/* Auf niedrigen Bildschirmen bleibt der Kopfbereich kompakt. */
+@media (max-width: 900px) and (max-height: 600px) {
+    :root {
+        --header-height: 64px;
+    }
+    .header {
+        padding-bottom: 8px;
+    }
+    .about-hero {
+        gap: 8px;
     }
 }
 

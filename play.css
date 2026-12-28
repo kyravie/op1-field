@@ -63,7 +63,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: clamp(14px, 2.5cqh, 36px);
+    margin-bottom: 20px;
 }
 /* Audio-Testbutton und Lautstärkeregler nebeneinander platzieren. */
 .audio-controls {
@@ -72,11 +72,11 @@
     gap: 1.6vw;
 }
 #audio-test {
-    min-width: clamp(105px, 10.6vw, 200px);
+    min-width: 150px;
     white-space: nowrap;
 }
 .volume {
-    width: clamp(105px, 10.6vw, 200px);
+    width: 150px;
     font-size: 12px;
     font-weight: 600;
 }
@@ -157,7 +157,7 @@ input[type="range"]::-moz-range-thumb {
 /* Vier Drehregler mit Beschriftung und eingestelltem Wert als Grid. */
 .knobs {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     width: 80%;
     gap: 1.6vw;
     font-size: 12px;
@@ -213,7 +213,6 @@ input[type="range"]::-moz-range-thumb {
     align-items: center;
     gap: 10px;
     margin: 10px 8px;
-    min-height: 44px;
 }
 /* Transport- und Wellenform-Buttons in Flexbox-Reihen verteilen. */
 .transport,
@@ -227,13 +226,9 @@ input[type="range"]::-moz-range-thumb {
 }
 /* Einheitliche und ausreichend grosse Buttons mit Kontrast zum Gehäuse. */
 .instrument :is(.round, .pill) {
-    min-height: max(44px, 2.9vw);
     background: white;
     color: #101012;
     border-color: var(--case-line);
-}
-.instrument .round {
-    width: max(44px, 2.9vw);
 }
 .instrument :focus-visible {
     outline-color: #101012;
@@ -335,7 +330,7 @@ input[type="range"]::-moz-range-thumb {
     padding-bottom: 6.5vw;
 }
 .sequencer h2 {
-    font-size: clamp(36px, 5.35vw, 106px);
+    font-size: 72px;
 }
 .sequencer p {
     margin-top: 2vw;
@@ -349,7 +344,7 @@ input[type="range"]::-moz-range-thumb {
 }
 /* Einzelner Step: Nummer oben, Note unten, Rahmen und Grösse. */
 .step {
-    height: max(54px, 5.6vw);
+    height: 80px;
     border: 1px solid var(--line);
     border-radius: 8px;
     display: flex;
@@ -411,19 +406,20 @@ input[type="range"]::-moz-range-thumb {
         padding: 0 0 8px;
     }
     .play-stage {
-        padding-inline: max(10px, calc(var(--gutter) - 4px));
+        padding-inline: 20px;
     }
     .play-title {
         left: auto;
         right: var(--gutter);
         top: 8px;
-        font-size: clamp(80px, 27vw, 210px);
+        font-size: 27vw;
         transform-origin: right;
     }
     /* Anleitung und Instrument auf die verfügbare Breite begrenzen. */
     .play-intro,
     .instrument {
-        width: min(100%, 620px);
+        width: 100%;
+        max-width: 620px;
     }
     .play-intro {
         display: block;
@@ -438,14 +434,15 @@ input[type="range"]::-moz-range-thumb {
         min-width: 132px;
     }
     .volume {
-        width: min(160px, calc(100% - 148px));
+        width: 160px;
+        min-width: 0;
     }
     .volume input[type="range"] {
         height: 44px;
     }
     /* Gehäuse kompakt darstellen und seitliche Abstände verkleinern. */
     .instrument {
-        padding: 12px clamp(6px, 2.4vw, 12px) 18px;
+        padding: 12px 8px 18px;
     }
     /* Lautsprecher und Display nebeneinander, darunter vier Drehregler. */
     .instrument-top {
@@ -454,7 +451,8 @@ input[type="range"]::-moz-range-thumb {
         margin-bottom: 8px;
     }
     .speaker img {
-        width: min(68px, 100%);
+        width: 100%;
+        max-width: 68px;
     }
     .display {
         min-height: 88px;
@@ -464,12 +462,11 @@ input[type="range"]::-moz-range-thumb {
     .knobs {
         width: 100%;
         grid-column: 1/-1;
-        grid-template-columns: repeat(4, 1fr);
         gap: 3px;
     }
     .dial {
-        width: clamp(28px, 12vw, 48px);
-        height: clamp(28px, 12vw, 48px);
+        width: 44px;
+        height: 44px;
     }
     /* Transport- und Wellenform-Buttons als zwei getrennte Raster darstellen. */
     .synth-controls {
@@ -525,7 +522,7 @@ input[type="range"]::-moz-range-thumb {
         padding-block: 22px 32px;
     }
     .sequencer h2 {
-        font-size: clamp(30px, 8vw, 56px);
+        font-size: 32px;
         max-width: 12ch;
     }
     .sequencer p {
@@ -547,7 +544,7 @@ input[type="range"]::-moz-range-thumb {
         font-size: 12px;
     }
     #loop-toggle {
-        min-width: clamp(110px, 39vw, 160px);
+        min-width: 110px;
     }
     #bpm {
         min-width: auto;
