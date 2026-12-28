@@ -1,4 +1,4 @@
-/* Prevent double-tap zoom while playing; pinch zoom still works. */
+/* Prevent zoom on double tap */
 .page-play :is(button, a) {
     touch-action: manipulation;
 }
@@ -45,8 +45,8 @@
     position: absolute;
     z-index: -1;
     left: 17.86%;
-    top: calc(22 * var(--u));
-    font-size: calc(493 * var(--u));
+    top: calc(22 * var(--unit));
+    font-size: calc(493 * var(--unit));
     opacity: 0.065;
     scale: 1.14 1;
     transform-origin: left;
@@ -66,14 +66,14 @@
 .audio-controls {
     display: flex;
     align-items: center;
-    gap: calc(24 * var(--u));
+    gap: calc(24 * var(--unit));
 }
 #audio-test {
-    min-width: max(105px, calc(160 * var(--u)));
+    min-width: max(105px, calc(160 * var(--unit)));
     white-space: nowrap;
 }
 .volume {
-    width: calc(160 * var(--u));
+    width: calc(160 * var(--unit));
     font-size: 12px;
     font-weight: 600;
 }
@@ -111,35 +111,35 @@
 }
 
 .instrument {
-    --iu: var(--u);
+    --instrument-unit: var(--unit);
     color: #101012;
     background: var(--case);
-    border-radius: calc(16 * var(--iu));
-    box-shadow: 0 calc(7 * var(--iu)) var(--case-edge);
-    padding: calc(18 * var(--iu)) calc(19 * var(--iu)) calc(42 * var(--iu));
+    border-radius: calc(16 * var(--instrument-unit));
+    box-shadow: 0 calc(7 * var(--instrument-unit)) var(--case-edge);
+    padding: calc(18 * var(--instrument-unit)) calc(19 * var(--instrument-unit)) calc(42 * var(--instrument-unit));
     position: relative;
 }
 .instrument-top {
     display: grid;
-    grid-template-columns: calc(112 * var(--iu)) calc(376 * var(--iu)) 1fr;
+    grid-template-columns: calc(112 * var(--instrument-unit)) calc(376 * var(--instrument-unit)) 1fr;
     align-items: center;
-    gap: calc(13 * var(--iu));
+    gap: calc(13 * var(--instrument-unit));
 }
 .speaker {
     display: grid;
     place-items: center;
 }
 .speaker img {
-    width: calc(94 * var(--iu));
+    width: calc(94 * var(--instrument-unit));
 }
 .display {
-    min-height: calc(125 * var(--iu));
+    min-height: calc(125 * var(--instrument-unit));
     border-radius: 4px;
     background: #101012;
     color: white;
     font-size: clamp(9px, 0.68vw, 13px);
     font-weight: 500;
-    padding: calc(13 * var(--iu)) calc(16 * var(--iu));
+    padding: calc(13 * var(--instrument-unit)) calc(16 * var(--instrument-unit));
 }
 .display pre {
     margin-top: 7px;
@@ -148,8 +148,8 @@
 }
 .knobs {
     display: grid;
-    grid-template-columns: repeat(4, calc(100 * var(--iu)));
-    gap: calc(25 * var(--iu));
+    grid-template-columns: repeat(4, calc(100 * var(--instrument-unit)));
+    gap: calc(25 * var(--instrument-unit));
     font-size: clamp(10px, 0.79vw, 14px);
     font-weight: 600;
 }
@@ -157,21 +157,18 @@
     position: relative;
     display: grid;
     justify-items: center;
-    gap: calc(4 * var(--iu));
+    gap: calc(4 * var(--instrument-unit));
 }
 .dial {
     position: relative;
     align-self: start;
-    width: calc(48 * var(--iu));
-    height: calc(48 * var(--iu));
+    width: calc(48 * var(--instrument-unit));
+    height: calc(48 * var(--instrument-unit));
     border-radius: 50%;
     background: #101012;
-    margin-bottom: calc(5 * var(--iu));
+    margin-bottom: calc(5 * var(--instrument-unit));
     cursor: ns-resize;
     touch-action: none;
-}
-.dial img {
-    display: none !important;
 }
 .knob[for="filter"] .dial {
     background: #9a714b;
@@ -201,40 +198,40 @@
 .synth-controls {
     display: flex;
     align-items: center;
-    gap: calc(10 * var(--iu));
-    margin: calc(10 * var(--iu)) calc(8 * var(--iu));
-    min-height: calc(44 * var(--iu));
+    gap: calc(10 * var(--instrument-unit));
+    margin: calc(10 * var(--instrument-unit)) calc(8 * var(--instrument-unit));
+    min-height: calc(44 * var(--instrument-unit));
 }
 .transport,
 .waves {
     display: flex;
-    gap: calc(8 * var(--iu));
+    gap: calc(8 * var(--instrument-unit));
     align-items: center;
 }
 .transport {
-    gap: calc(20 * var(--iu));
+    gap: calc(20 * var(--instrument-unit));
 }
 .instrument :is(.round, .pill) {
-    min-height: max(44px, calc(44 * var(--iu)));
+    min-height: max(44px, calc(44 * var(--instrument-unit)));
     background: white;
     color: #101012;
     border-color: var(--case-line);
 }
 .instrument .round {
-    width: max(44px, calc(44 * var(--iu)));
+    width: max(44px, calc(44 * var(--instrument-unit)));
 }
 .instrument :focus-visible {
     outline-color: #101012;
 }
 .transport img {
-    width: calc(20 * var(--iu));
+    width: calc(20 * var(--instrument-unit));
     min-width: 15px;
 }
 .instrument :is(.pill, .round)[aria-pressed="true"] {
     background: var(--accent);
 }
 .waves .pill {
-    width: calc(117 * var(--iu));
+    width: calc(117 * var(--instrument-unit));
     padding: 0 6px;
     gap: 4px;
     font-size: clamp(9px, 0.66vw, 13px);
@@ -248,7 +245,7 @@
     width: 96%;
     display: grid;
     grid-template-columns: repeat(var(--white-count), 1fr);
-    padding-top: calc(63 * var(--iu));
+    padding-top: calc(63 * var(--instrument-unit));
     position: relative;
     touch-action: manipulation;
 }
@@ -265,13 +262,13 @@
     background: transparent;
     border: 1px solid var(--case-line);
     padding: 0;
-    height: calc(125 * var(--iu));
+    height: calc(125 * var(--instrument-unit));
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
     gap: 1px;
-    padding-bottom: calc(15 * var(--iu));
+    padding-bottom: calc(15 * var(--instrument-unit));
     isolation: isolate;
 }
 .key.white::before {
@@ -289,7 +286,7 @@
     left: calc(var(--key-position) * 100% / var(--white-count));
     transform: translateX(-50%);
     width: calc(100% / var(--white-count));
-    height: calc(63 * var(--iu));
+    height: calc(63 * var(--instrument-unit));
     display: grid;
     place-items: center;
     color: white;
@@ -313,23 +310,23 @@
 }
 /* Sequencer and transport */
 .sequencer {
-    padding-top: calc(38 * var(--u));
-    padding-bottom: calc(97 * var(--u));
+    padding-top: calc(38 * var(--unit));
+    padding-bottom: calc(97 * var(--unit));
 }
 .sequencer h2 {
     font-size: clamp(36px, 5.35vw, 106px);
 }
 .sequencer p {
-    margin-top: calc(32 * var(--u));
+    margin-top: calc(32 * var(--unit));
 }
 .steps {
     display: grid;
     grid-template-columns: repeat(16, 1fr);
-    gap: calc(24 * var(--u));
-    margin-top: calc(32 * var(--u));
+    gap: calc(24 * var(--unit));
+    margin-top: calc(32 * var(--unit));
 }
 .step {
-    height: calc(84 * var(--u));
+    height: calc(84 * var(--unit));
     min-height: 54px;
     border: 1px solid var(--line);
     border-radius: 8px;
@@ -363,7 +360,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-top: calc(36 * var(--u));
+    margin-top: calc(36 * var(--unit));
     font-size: 14px;
     font-weight: 500;
 }
@@ -427,7 +424,7 @@
         height: 44px;
     }
     .instrument {
-        --iu: 1px;
+        --instrument-unit: 1px;
         padding: 12px clamp(6px, 2.4vw, 12px) 18px;
         border-radius: 16px;
     }

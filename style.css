@@ -1,7 +1,7 @@
 @import "resets.css";
 @import "fonts.css";
 
-/* Colours and responsive spacing */
+/* Colours and scale from the 1512px design */
 :root {
     --page: #fff;
     --ink: #101010;
@@ -9,7 +9,7 @@
     --line: #d2d2d2;
     --muted: #595959;
     --accent: #b3ff00;
-    --u: calc(100vw / 1512);
+    --unit: calc(100vw / 1512);
     --gutter: 3.96825vw;
 }
 :root[data-theme="dark"] {
@@ -21,7 +21,7 @@
 }
 body {
     margin: 0;
-    overflow: hidden; /* Hide scrollbar */
+    overflow: hidden;
     height: 100vh;
     height: 100dvh;
     display: grid;
@@ -29,7 +29,7 @@ body {
     background: var(--page);
     color: var(--ink);
     font:
-        300 max(1rem, calc(18 * var(--u))) / 1.5 Plex,
+        300 max(1rem, calc(18 * var(--unit))) / 1.5 Plex,
         monospace;
 }
 .page-content {
@@ -135,7 +135,7 @@ button:not(:disabled):hover,
 
 /* Shared header, navigation and footer */
 .header {
-    height: calc(80 * var(--u));
+    height: calc(80 * var(--unit));
     min-height: 64px;
     display: flex;
     align-items: center;
@@ -210,7 +210,7 @@ button:not(:disabled):hover,
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    height: calc(902 * var(--u));
+    height: calc(902 * var(--unit));
 }
 :is(.page-home, .page-play, .page-about) {
     --header-height: clamp(64px, 5.29vw, 108px);
@@ -235,7 +235,7 @@ button:not(:disabled):hover,
     z-index: -2;
     inset: 0;
     content: "";
-    background: var(--page) url("/assets/ascii.png") center center / cover
+    background: var(--page) url("assets/ascii.png") center center / cover
         no-repeat;
     opacity: 0.2;
 }
@@ -264,7 +264,7 @@ button:not(:disabled):hover,
 .scroll {
     position: absolute;
     right: var(--gutter);
-    bottom: calc(42 * var(--u));
+    bottom: calc(42 * var(--unit));
     min-height: 44px;
     display: flex;
     align-items: center;
@@ -311,8 +311,8 @@ button:not(:disabled):hover,
 /* Home: components and modes */
 .components {
     background: var(--panel);
-    height: calc(760 * var(--u));
-    padding-top: calc(108 * var(--u));
+    height: calc(760 * var(--unit));
+    padding-top: calc(108 * var(--unit));
     position: relative;
 }
 .components h2 {
@@ -337,44 +337,44 @@ button:not(:disabled):hover,
     line-height: 1.28;
     letter-spacing: 0.03em;
 }
-.a0,
-.a1 {
-    width: calc(99 * var(--u));
+.annotation-speaker,
+.annotation-volume {
+    width: calc(99 * var(--unit));
 }
-.a0 {
+.annotation-speaker {
     left: 18.65%;
 }
-.a1 {
+.annotation-volume {
     left: 26.72%;
 }
-.a2 {
+.annotation-mic {
     left: 80.62%;
-    width: calc(145 * var(--u));
+    width: calc(145 * var(--unit));
 }
-.a3 {
+.annotation-meter {
     left: 85.4%;
     top: 56.45%;
-    width: calc(155 * var(--u));
+    width: calc(155 * var(--unit));
     transform: none;
     text-align: left;
 }
 .annotation img {
     position: absolute;
     left: 50%;
-    top: calc(55 * var(--u));
-    width: calc(76 * var(--u));
+    top: calc(55 * var(--unit));
+    width: calc(76 * var(--unit));
     max-width: none;
     transform: rotate(90deg);
     transform-origin: left;
 }
-.a2 img {
-    width: calc(91 * var(--u));
+.annotation-mic img {
+    width: calc(91 * var(--unit));
 }
-.a3 img {
+.annotation-meter img {
     left: auto;
-    right: calc(100% + 14 * var(--u));
-    top: calc(12 * var(--u));
-    width: calc(47 * var(--u));
+    right: calc(100% + 14 * var(--unit));
+    top: calc(12 * var(--unit));
+    width: calc(47 * var(--unit));
     transform: none;
 }
 .legend,
@@ -382,19 +382,19 @@ button:not(:disabled):hover,
     display: none;
 }
 .modes {
-    padding-top: calc(71 * var(--u));
-    padding-bottom: calc(64 * var(--u));
+    padding-top: calc(71 * var(--unit));
+    padding-bottom: calc(64 * var(--unit));
 }
 .modes h2 {
     font-size: clamp(30px, 3.175vw, 55px);
     line-height: 1.25;
-    margin-bottom: calc(40 * var(--u));
+    margin-bottom: calc(40 * var(--unit));
 }
 .modes-grid {
     display: grid;
     grid-template-columns: 1fr 0.965fr;
     align-items: center;
-    gap: calc(72 * var(--u));
+    gap: calc(72 * var(--unit));
 }
 .hardware {
     position: relative;
@@ -413,7 +413,7 @@ button:not(:disabled):hover,
 .ring {
     position: absolute;
     width: 21.05%;
-    left: var(--ring, 3.07%);
+    left: var(--ring-left, 3.07%);
     top: 30.63%;
     pointer-events: none;
 }
@@ -429,16 +429,14 @@ button:not(:disabled):hover,
     gap: 8px;
     margin-top: 16px;
 }
-.mode-tabs .pill {
-    padding-inline: 4px;
-    min-height: max(44px, calc(48 * var(--u)));
-}
 .mode-description h3 {
     font-size: clamp(22px, 2.116vw, 38px);
     margin-bottom: 12px;
 }
-/* Four modes: native radio buttons fill the visible pills. */
-.modes .mode-tabs .pill {
+/* Four modes: CSS radio buttons */
+.mode-tabs .pill {
+    padding-inline: 4px;
+    min-height: max(44px, calc(48 * var(--unit)));
     position: relative;
     cursor: pointer;
 }
@@ -484,17 +482,17 @@ button:not(:disabled):hover,
     outline: 2px solid var(--ink);
     outline-offset: 3px;
 }
-.modes:has(#mode-synth:checked) .ring { --ring: 3.07%; }
-.modes:has(#mode-drum:checked) .ring { --ring: 27.77%; }
-.modes:has(#mode-tape:checked) .ring { --ring: 52.47%; }
-.modes:has(#mode-mixer:checked) .ring { --ring: 77.17%; }
+.modes:has(#mode-synth:checked) .ring { --ring-left: 3.07%; }
+.modes:has(#mode-drum:checked) .ring { --ring-left: 27.77%; }
+.modes:has(#mode-tape:checked) .ring { --ring-left: 52.47%; }
+.modes:has(#mode-mixer:checked) .ring { --ring-left: 77.17%; }
 
 .preview {
-    padding-block: calc(74 * var(--u)) calc(110 * var(--u));
+    padding-block: calc(74 * var(--unit)) calc(110 * var(--unit));
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: calc(62 * var(--u));
+    gap: calc(62 * var(--unit));
     text-align: right;
 }
 .preview h2 {
@@ -503,7 +501,7 @@ button:not(:disabled):hover,
 }
 .preview .pill {
     font-size: clamp(18px, 2.447vw, 42px);
-    padding: calc(7 * var(--u)) calc(36 * var(--u));
+    padding: calc(7 * var(--unit)) calc(36 * var(--unit));
     line-height: 1.55;
 }
 
@@ -513,36 +511,36 @@ button:not(:disabled):hover,
     position: absolute;
 }
 .about-hero :is(h1, .portrait) {
-    --u: min(100cqw / 1512, 100cqh / 902);
+    --unit: min(100cqw / 1512, 100cqh / 902);
 }
 .about-title {
     left: -11.666%;
-    top: calc(-30 * var(--u));
-    font-size: calc(510 * var(--u));
+    top: calc(-30 * var(--unit));
+    font-size: calc(510 * var(--unit));
     scale: 0.93 1;
     transform-origin: left;
 }
 .about-me {
     left: 50.88%;
-    top: calc(393 * var(--u));
-    font-size: calc(510 * var(--u));
+    top: calc(393 * var(--unit));
+    font-size: calc(510 * var(--unit));
     scale: 0.88 1;
     transform-origin: left;
 }
 .portrait {
-    left: max(var(--gutter), calc(50.88% - 760 * var(--u)));
-    top: calc(485 * var(--u));
-    width: calc(681 * var(--u));
+    left: max(var(--gutter), calc(50.88% - 760 * var(--unit)));
+    top: calc(485 * var(--unit));
+    width: calc(681 * var(--unit));
     aspect-ratio: 681/411;
     object-fit: cover;
     object-position: center;
-    border-radius: calc(60 * var(--u));
+    border-radius: calc(60 * var(--unit));
 }
 .bio {
-    padding-block: calc(80 * var(--u)) calc(56 * var(--u));
+    padding-block: calc(80 * var(--unit)) calc(56 * var(--unit));
     display: grid;
-    grid-template-columns: calc(550 * var(--u)) minmax(0, calc(681 * var(--u)));
-    gap: calc(44 * var(--u));
+    grid-template-columns: calc(550 * var(--unit)) minmax(0, calc(681 * var(--unit)));
+    gap: calc(44 * var(--unit));
     background: var(--panel);
 }
 .identity h2 {
@@ -561,7 +559,7 @@ button:not(:disabled):hover,
 /* Legal and privacy pages */
 .notice-title {
     background: var(--panel);
-    padding-block: calc(44 * var(--u));
+    padding-block: calc(44 * var(--unit));
 }
 .notice-title h1 {
     font-size: clamp(38px, 5.29vw, 90px);
@@ -571,7 +569,7 @@ button:not(:disabled):hover,
 .notice-body {
     width: min(55.56vw, 55rem);
     margin: 0 auto;
-    padding-block: calc(48 * var(--u));
+    padding-block: calc(48 * var(--unit));
 }
 .notice-body section + section {
     margin-top: 32px;
@@ -668,7 +666,7 @@ button:not(:disabled):hover,
 @media (max-width: 900px) {
     :root {
         --gutter: clamp(16px, 6vw, 24px);
-        --u: calc(100vw / 402);
+        --unit: calc(100vw / 402);
     }
     body {
         font-size: 14px;
@@ -706,9 +704,6 @@ button:not(:disabled):hover,
     .footer {
         padding-top: 24px;
         padding-bottom: 24px;
-    }
-    .footer a {
-        font-size: 13px;
     }
     .scroll,
     .annotation {

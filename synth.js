@@ -1,15 +1,14 @@
 'use strict';
 
-const get = (id) => document.getElementById(id);
-const screen = get('synth-display');
-const volumeControl = get('volume');
-const loopButton = get('loop-toggle');
-const playButton = get('synth-play');
-const stopButton = get('synth-stop');
-const recordButton = get('synth-record');
-const exportButton = get('synth-export');
-const loopStatus = get('loop-status');
-const audioTest = get('audio-test');
+const synthDisplay = document.getElementById('synth-display');
+const volumeControl = document.getElementById('volume');
+const loopButton = document.getElementById('loop-toggle');
+const playButton = document.getElementById('synth-play');
+const stopButton = document.getElementById('synth-stop');
+const recordButton = document.getElementById('synth-record');
+const exportButton = document.getElementById('synth-export');
+const loopStatus = document.getElementById('loop-status');
+const audioTest = document.getElementById('audio-test');
 const keys = [...document.querySelectorAll('.key')];
 const waveButtons = document.querySelectorAll('[data-wave]');
 const stepButtons = document.querySelectorAll('.step');
@@ -24,7 +23,7 @@ let octave = 0;
 let tempo = 120;
 let timer = null;
 let transport = 'idle';
-let startRequest = 0;
+let loopRequest = 0; // Ignore playback requests after stop.
 let recordIndex = null; // null means recording is off.
 let context;
 let master;
@@ -36,17 +35,17 @@ function noteName(note) {
     return pitchNames[note % 12] + (Math.floor(note / 12) - 1);
 }
 
-function status(message) {
-    screen.textContent = message;
+function showStatus(message) {
+    synthDisplay.textContent = message;
 }
 
 function showPatch() {
-    status(`SYNTH / ${waveNames[wave]}`);
+    showStatus(`SYNTH / ${waveNames[wave]}`);
 }
 
-async function ready() {
+async function startAudio() {
     if (!context) {
-        // Treat the synth as music playback on supported mobile browsers.
+        // Enable music playback on mobile.
         if (navigator.audioSession) {
             try { navigator.audioSession.type = 'playback'; } catch {}
         }
@@ -63,11 +62,11 @@ async function ready() {
 
 async function withAudio(action) {
     try {
-        await ready();
+        await startAudio();
         if (action) action();
         return true;
     } catch {
-        status('AUDIO UNAVAILABLE');
+        showStatus('AUDIO UNAVAILABLE');
         return false;
     }
 }
@@ -96,17 +95,17 @@ function scheduleNote(audio, output, note, start, length) {
         oscillator.disconnect();
         filter.disconnect();
         envelope.disconnect();
-        if (voices.delete(oscillator) && !voices.size) renderTransport();
+        if (voices.delete(oscillator) && !voices.size) updateTransportButtons();
     };
     return oscillator;
 }
 
 function playNote(note, length = .17, delay = 0) {
     voices.add(scheduleNote(context, master, note, context.currentTime + delay, length));
-    renderTransport();
+    updateTransportButtons();
 }
 
-function renderSteps() {
+function updateSteps() {
     stepButtons.forEach((button, index) => {
         const value = steps[index];
         const label = value === null ? '–' : noteName(value);
@@ -123,8 +122,14 @@ function hasNotes() {
     return steps.some(note => note !== null);
 }
 
-function renderTransport() {
-    loopButton.textContent = transport === 'starting' ? 'cancel' : transport === 'playing' ? 'stop loop' : 'play loop';
+function updateTransportButtons() {
+    if (transport === 'starting') {
+        loopButton.textContent = 'cancel';
+    } else if (transport === 'playing') {
+        loopButton.textContent = 'stop loop';
+    } else {
+        loopButton.textContent = 'play loop';
+    }
     playButton.disabled = transport !== 'idle';
     stopButton.disabled = transport === 'idle' && recordIndex === null && !voices.size;
     recordButton.setAttribute('aria-pressed', recordIndex !== null);
@@ -133,13 +138,13 @@ function renderTransport() {
 function enterNote(key) {
     lastNote = Number(key.dataset.midi) + octave * 12;
     const note = lastNote;
-    status(`SYNTH / ${waveNames[wave]} · ${noteName(note)}`);
+    showStatus(`SYNTH / ${waveNames[wave]} · ${noteName(note)}`);
     if (recordIndex !== null) {
         steps[recordIndex] = note;
         recordIndex += 1;
         if (recordIndex === steps.length) recordIndex = null;
-        renderSteps();
-        renderTransport();
+        updateSteps();
+        updateTransportButtons();
     }
     withAudio(() => playNote(note));
 }
@@ -163,7 +168,7 @@ for (const key of keys) {
 window.addEventListener('keydown', (event) => {
     const key = keys.find(key => key.dataset.key === event.key.toLowerCase());
     if (!key || event.repeat || event.altKey || event.ctrlKey || event.metaKey ||
-        event.defaultPrevented || get('contact').open ||
+        event.defaultPrevented || document.getElementById('contact').open ||
         event.target.closest('input, textarea, select, [contenteditable]')) return;
     event.preventDefault();
     key.click();
@@ -191,10 +196,15 @@ document.querySelectorAll('.knob input').forEach(input => {
         input.style.setProperty('--slider-fill', `${(value - min) / (max - min) * 100}%`);
         const delta = (value - Number(input.defaultValue)) / (max - min);
         control.style.setProperty('--angle', `${delta * 285}deg`);
-        const seconds = Number(value.toFixed(3));
-        output.value = parameter === 'filter' ? `${(value / 1000).toFixed(1)} kHz` :
-            parameter === 'sound' ? value.toFixed(2) :
-            `${seconds === Number(seconds.toFixed(2)) ? seconds.toFixed(2) : seconds.toFixed(3)} s`;
+        if (parameter === 'filter') {
+            output.value = (value / 1000).toFixed(1) + ' kHz';
+        } else if (parameter === 'sound') {
+            output.value = value.toFixed(2);
+        } else {
+            const seconds = Number(value.toFixed(3));
+            const decimals = seconds === Number(seconds.toFixed(2)) ? 2 : 3;
+            output.value = seconds.toFixed(decimals) + ' s';
+        }
         input.setAttribute('aria-valuetext', output.value);
     }
     input.addEventListener('input', update);
@@ -225,9 +235,9 @@ volumeControl.addEventListener('input', () => {
 
 audioTest.addEventListener('click', async () => {
     audioTest.disabled = true;
-    status('CHECKING AUDIO');
+    showStatus('CHECKING AUDIO');
     await withAudio(() => {
-        status('AUDIO / OK');
+        showStatus('AUDIO / OK');
         [60, 64, 67].forEach((note, i) => playNote(note, .12, i * .16));
     });
     audioTest.disabled = false;
@@ -235,19 +245,19 @@ audioTest.addEventListener('click', async () => {
 
 stepButtons.forEach((button, index) => button.addEventListener('click', () => {
     steps[index] = steps[index] === null ? lastNote : null;
-    renderSteps();
+    updateSteps();
 }));
 
-// Duration of a sixteenth note, shared by loop playback and WAV export.
+// Length of one sixteenth note in seconds.
 function stepDuration() {
     return 15 / tempo;
 }
 
-function tick(stepIndex = 0) {
+function playStep(stepIndex = 0) {
     stepButtons.forEach((button, index) => button.classList.toggle('is-current', index === stepIndex));
     const note = steps[stepIndex];
     if (note !== null) playNote(note, .1);
-    timer = setTimeout(() => tick((stepIndex + 1) % steps.length), stepDuration() * 1000);
+    timer = setTimeout(() => playStep((stepIndex + 1) % steps.length), stepDuration() * 1000);
 }
 
 async function startLoop() {
@@ -256,20 +266,20 @@ async function startLoop() {
         loopStatus.textContent = 'The loop is empty. Play a note, then tap a step.';
         return;
     }
-    const request = ++startRequest;
+    const request = ++loopRequest;
     transport = 'starting';
     loopStatus.textContent = 'Starting audio…';
-    renderTransport();
+    updateTransportButtons();
     const readyToPlay = await withAudio();
-    if (request !== startRequest) return;
+    if (request !== loopRequest) return;
     transport = readyToPlay ? 'playing' : 'idle';
     loopStatus.textContent = readyToPlay ? '' : 'Audio could not start. Try check audio.';
-    renderTransport();
-    if (readyToPlay) tick();
+    updateTransportButtons();
+    if (readyToPlay) playStep();
 }
 
 function stopLoop() {
-    startRequest += 1;
+    loopRequest += 1;
     clearTimeout(timer);
     timer = null;
     transport = 'idle';
@@ -278,7 +288,7 @@ function stopLoop() {
     voices.forEach(voice => voice.stop());
     voices.clear();
     loopStatus.textContent = '';
-    renderTransport();
+    updateTransportButtons();
     showPatch();
 }
 
@@ -287,9 +297,9 @@ playButton.addEventListener('click', startLoop);
 stopButton.addEventListener('click', stopLoop);
 recordButton.addEventListener('click', () => {
     recordIndex = recordIndex === null ? 0 : null;
-    if (recordIndex === 0) status('REC / STEP 01');
+    if (recordIndex === 0) showStatus('REC / STEP 01');
     else showPatch();
-    renderTransport();
+    updateTransportButtons();
 });
 
 function moveOctave(delta) {
@@ -300,24 +310,25 @@ function moveOctave(delta) {
         const pitch = key.querySelector('.pitch');
         if (pitch) pitch.textContent = label;
     });
-    status(`OCTAVE / ${octave > 0 ? '+' : ''}${octave}`);
-    get('synth-down').disabled = octave === -2;
-    get('synth-up').disabled = octave === 2;
+    showStatus(`OCTAVE / ${octave > 0 ? '+' : ''}${octave}`);
+    document.getElementById('synth-down').disabled = octave === -2;
+    document.getElementById('synth-up').disabled = octave === 2;
 }
-get('synth-down').addEventListener('click', () => moveOctave(-1));
-get('synth-up').addEventListener('click', () => moveOctave(1));
+document.getElementById('synth-down').addEventListener('click', () => moveOctave(-1));
+document.getElementById('synth-up').addEventListener('click', () => moveOctave(1));
 
 function changeTempo(delta) {
     tempo = Math.max(40, Math.min(240, tempo + delta));
-    get('bpm').textContent = `${tempo} BPM`;
-    get('slower').disabled = tempo === 40;
-    get('faster').disabled = tempo === 240;
+    document.getElementById('bpm').textContent = `${tempo} BPM`;
+    document.getElementById('slower').disabled = tempo === 40;
+    document.getElementById('faster').disabled = tempo === 240;
 }
-get('slower').addEventListener('click', () => changeTempo(-5));
-get('faster').addEventListener('click', () => changeTempo(5));
+document.getElementById('slower').addEventListener('click', () => changeTempo(-5));
+document.getElementById('faster').addEventListener('click', () => changeTempo(5));
 
-function wav(samples, rate) {
+function createWav(samples, rate) {
     const data = new DataView(new ArrayBuffer(44 + samples.length * 2));
+    // The WAV header contains the file format and sample rate.
     const writeText = (offset, text) => {
         for (let i = 0; i < text.length; i += 1) data.setUint8(offset + i, text.charCodeAt(i));
     };
@@ -341,12 +352,12 @@ function wav(samples, rate) {
 
 exportButton.addEventListener('click', async () => {
     if (!hasNotes()) {
-        status('ADD A NOTE TO EXPORT');
+        showStatus('ADD A NOTE TO EXPORT');
         loopStatus.textContent = 'Add a note to the loop before exporting it.';
         return;
     }
     exportButton.disabled = true;
-    status('RENDERING WAV…');
+    showStatus('RENDERING WAV…');
     loopStatus.textContent = 'Preparing WAV download…';
     try {
         const rate = 44100;
@@ -370,21 +381,21 @@ exportButton.addEventListener('click', async () => {
             });
         }
         const result = await offline.startRendering();
-        const url = URL.createObjectURL(wav(result.getChannelData(0), rate));
+        const url = URL.createObjectURL(createWav(result.getChannelData(0), rate));
         const link = document.createElement('a');
         link.href = url;
         link.download = 'op1-field-loop.wav';
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        status('WAV / READY');
+        showStatus('WAV / READY');
         loopStatus.textContent = 'WAV download started.';
     } catch {
-        status('WAV EXPORT FAILED');
+        showStatus('WAV EXPORT FAILED');
         loopStatus.textContent = 'The WAV could not be created. Try downloading it again.';
     } finally {
         exportButton.disabled = false;
     }
 });
 
-renderSteps();
-renderTransport();
+updateSteps();
+updateTransportButtons();

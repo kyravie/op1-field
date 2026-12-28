@@ -1,6 +1,6 @@
 'use strict';
 
-// Load the saved theme before the page is drawn.
+// Load the saved theme
 const html = document.documentElement;
 const themeKey = 'teenage-engineering-op1-theme';
 try {
@@ -10,13 +10,13 @@ try {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    const theme = document.querySelector('#theme');
-    theme.addEventListener('click', () => {
+    const themeButton = document.querySelector('#theme');
+    themeButton.addEventListener('click', () => {
         html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
         try { localStorage.setItem(themeKey, html.dataset.theme); } catch {}
     });
 
-    // Contact demo: native dialog and required field validation.
+    // Contact form
     const contact = document.querySelector('#contact');
     const contactForm = document.querySelector('#contact-form');
     const contactStatus = document.querySelector('#contact-status');

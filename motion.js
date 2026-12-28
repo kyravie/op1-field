@@ -33,16 +33,16 @@
     const stage = document.querySelector('.play-stage');
     if (stage) {
         const hero = stage.parentElement;
-        const fit = new ResizeObserver(([entry]) => {
+        const resizeStage = new ResizeObserver(([entry]) => {
             const height = stage.offsetHeight;
             if (!height) return;
             const zoom = Math.min(1, Math.max(0.01, (entry.contentRect.height - 8) / height));
             stage.style.zoom = zoom.toFixed(4);
         });
-        fit.observe(hero);
+        resizeStage.observe(hero);
         document.fonts.ready.then(() => {
-            fit.unobserve(hero);
-            fit.observe(hero);
+            resizeStage.unobserve(hero);
+            resizeStage.observe(hero);
         });
     }
 }
@@ -59,7 +59,7 @@ function startAscii(canvas, context, wrapper, reducedMotion) {
     let frame = 0;
     let previousTime = 0;
 
-    function paint() {
+    function drawAscii() {
         const columns = Math.ceil(width / cellWidth);
         const rows = Math.ceil(height / cellHeight);
         const scrollPhase = reducedMotion.matches ? 0 : wrapper.scrollTop * 0.012;
@@ -102,36 +102,36 @@ function startAscii(canvas, context, wrapper, reducedMotion) {
         context.textBaseline = 'top';
         cellWidth = context.measureText('0').width;
         cellHeight = fontSize * 1.45;
-        paint();
+        drawAscii();
         canvas.dataset.ready = '';
     }
 
-    function tick(time) {
+    function animateAscii(time) {
         frame = 0;
         if (!visible || reducedMotion.matches || document.hidden) return;
         if (!previousTime || time - previousTime >= 1000 / 24) {
             phase += previousTime ? Math.min(time - previousTime, 60) * 0.0024 : 0;
-            paint();
+            drawAscii();
             previousTime = time;
         }
-        frame = requestAnimationFrame(tick);
+        frame = requestAnimationFrame(animateAscii);
     }
 
-    function resume() {
+    function resumeAnimation() {
         if (frame || !visible || reducedMotion.matches || document.hidden) return;
         previousTime = 0;
-        frame = requestAnimationFrame(tick);
+        frame = requestAnimationFrame(animateAscii);
     }
 
     new ResizeObserver(resize).observe(canvas);
     new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
-        resume();
+        resumeAnimation();
     }, {root: wrapper}).observe(canvas);
-    document.addEventListener('visibilitychange', resume);
+    document.addEventListener('visibilitychange', resumeAnimation);
     reducedMotion.addEventListener('change', () => {
         if (reducedMotion.matches) phase = 0;
-        if (width && height) paint();
-        resume();
+        if (width && height) drawAscii();
+        resumeAnimation();
     });
 }
