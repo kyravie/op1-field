@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An independent student project about the teenage engineering OP–1 field.">
+<title>Playground · OP–1 field</title>
+<link rel="icon" type="image/x-icon" href="/assets/Favicon/favicon.ico">
+<script src="/site.js?v=3"></script>
+<link rel="stylesheet" href="/style.css?v=2">
+<link rel="stylesheet" href="/play.css?v=3">
+<link rel="stylesheet" href="/vendor/lenis/lenis.css">
+<script src="/vendor/lenis/lenis.min.js" defer></script>
+<script src="/motion.js?v=2" defer></script>
+<script src="/synth.js?v=4" defer></script>
+</head>
+<body class="page-play">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="dock" aria-label="Main navigation">
+    <ul>
+        <li><a href="index.html">the device</a></li>
+        <li><a href="play.html" aria-current="page">play</a></li>
+        <li><a href="aboutme.html">about me</a></li>
+        <li><button type="button" id="open-contact">contact</button></li>
+    </ul>
+</nav>
+<div class="page-content">
+<div class="page-inner">
+<header class="header pad">
+    <a class="brand" href="index.html">teenage engineering <span>op–1 field_</span></a>
+    <button class="round" type="button" id="theme" aria-label="Toggle light/dark mode"><img class="light-art" src="/assets/moon.svg" alt="" width="24" height="24"><img class="dark-art" src="/assets/sun.svg" alt="" width="24" height="24"></button>
+</header>
+<main id="main">
+<section class="hero play-hero">
+    <canvas class="hero-ascii" aria-hidden="true"></canvas>
+    <h1 class="display-title play-title">play</h1>
+    <div class="play-stage">
+    <div class="play-intro">
+        <p><span class="desktop-instruction">play the keys or use your keyboard.<br>shape your sound and create a loop below.</span><span class="mobile-instruction">play the keys, shape your sound and build a loop below.</span></p>
+        <div class="audio-controls"><button type="button" class="pill accent" id="audio-test">check audio</button>
+            <label class="volume" for="volume">volume<input id="volume" type="range" min="0" max="1" step="0.01" value="0.65"></label>
+        </div>
+    </div>
+    <div class="instrument">
+        <div class="instrument-top">
+            <div class="speaker"><img class="light-art" src="/assets/synth-speaker.svg" alt="" width="94" height="94"><img class="dark-art" src="/assets/synth-speaker-dark.svg" alt="" width="94" height="94"></div>
+            <div class="display"><div id="synth-display">SYNTH / 01</div><pre aria-hidden="true">..:+xXXx+:. ... .:+xXXx+:.
+:+x#03G9#X+:...:+X#03G9#X+:
+xX#9##9#Xx+: ... :+xX#9#Xx</pre></div>
+            <div class="knobs">
+<label class="knob" for="sound">
+    <span class="dial"><img class="light-art" src="/assets/synth-sound.svg" alt="" width="48" height="48"><img class="dark-art" src="/assets/synth-sound-dark.svg" alt="" width="48" height="48"></span>
+    <span id="sound-label">sound</span>
+    <output for="sound">0.33</output>
+    <input type="range" id="sound" aria-labelledby="sound-label"
+           min="0" max="1" step="0.01" value="0.33">
+</label>
+<label class="knob" for="filter">
+    <span class="dial"><img class="light-art" src="/assets/synth-filter.svg" alt="" width="48" height="48"><img class="dark-art" src="/assets/synth-filter-dark.svg" alt="" width="48" height="48"></span>
+    <span id="filter-label">filter</span>
+    <output for="filter">4.1 kHz</output>
+    <input type="range" id="filter" aria-labelledby="filter-label"
+           min="100" max="12000" step="100" value="4100">
+</label>
+<label class="knob" for="attack">
+    <span class="dial"><img class="light-art" src="/assets/synth-attack.svg" alt="" width="48" height="48"><img class="dark-art" src="/assets/synth-attack-dark.svg" alt="" width="48" height="48"></span>
+    <span id="attack-label">attack</span>
+    <output for="attack">0.05 s</output>
+    <input type="range" id="attack" aria-labelledby="attack-label"
+           min="0.005" max="0.5" step="0.005" value="0.05">
+</label>
+<label class="knob" for="release">
+    <span class="dial"><img class="light-art" src="/assets/synth-release.svg" alt="" width="48" height="48"><img class="dark-art" src="/assets/synth-release-dark.svg" alt="" width="48" height="48"></span>
+    <span id="release-label">release</span>
+    <output for="release">0.33 s</output>
+    <input type="range" id="release" aria-labelledby="release-label"
+           min="0.03" max="1.5" step="0.01" value="0.33">
+</label></div>
+        </div>
+        <div class="synth-controls"><div class="transport">
+            <button class="round" id="synth-record" type="button" title="Record notes into the sequencer" aria-label="Record notes into the sequencer" aria-pressed="false"><img class="light-art" src="/assets/synth-record.svg" alt="" width="20" height="20"><img class="dark-art" src="/assets/synth-record-dark.svg" alt="" width="20" height="20"></button>
+            <button class="round" id="synth-play" type="button" title="Play loop" aria-label="Play loop" ><img class="light-art" src="/assets/synth-play.svg" alt="" width="20" height="20"><img class="dark-art" src="/assets/synth-play-dark.svg" alt="" width="20" height="20"></button>
+            <button class="round" id="synth-stop" type="button" title="Stop playback" aria-label="Stop playback" ><img class="light-art" src="/assets/synth-stop.svg" alt="" width="20" height="20"><img class="dark-art" src="/assets/synth-stop-dark.svg" alt="" width="20" height="20"></button>
+            <button class="round" id="synth-down" type="button" title="Octave down" aria-label="Octave down" ><img class="light-art" src="/assets/synth-down.svg" alt="" width="20" height="20"><img class="dark-art" src="/assets/synth-down-dark.svg" alt="" width="20" height="20"></button>
+            <button class="round" id="synth-up" type="button" title="Octave up" aria-label="Octave up" ><img class="light-art" src="/assets/synth-up.svg" alt="" width="20" height="20"><img class="dark-art" src="/assets/synth-up-dark.svg" alt="" width="20" height="20"></button>
+            <button class="round" id="synth-export" type="button" title="Download loop as WAV" aria-label="Download loop as WAV" ><img class="light-art" src="/assets/synth-export.svg" alt="" width="20" height="20"><img class="dark-art" src="/assets/synth-export-dark.svg" alt="" width="20" height="20"></button></div><div class="waves">
+            <button type="button" class="pill wave" aria-pressed="true" data-wave="sine"><img class="light-art" src="/assets/synth-sine.svg" alt="" width="14" height="14"><img class="dark-art" src="/assets/synth-sine-dark.svg" alt="" width="14" height="14">sinus</button>
+            <button type="button" class="pill wave" aria-pressed="false" data-wave="triangle"><span aria-hidden="true">△</span>triangle</button>
+            <button type="button" class="pill wave" aria-pressed="false" data-wave="sawtooth"><img class="light-art" src="/assets/synth-sawtooth.svg" alt="" width="12" height="12"><img class="dark-art" src="/assets/synth-sawtooth-dark.svg" alt="" width="12" height="12">sawtooth</button>
+            <button type="button" class="pill wave" aria-pressed="false" data-wave="square"><img class="light-art" src="/assets/synth-square.svg" alt="" width="12" height="12"><img class="dark-art" src="/assets/synth-square-dark.svg" alt="" width="12" height="12">square</button></div></div>
+        <div class="keyboard">
+            <button class="key white mobile-key" type="button" data-midi="60" data-key="a" aria-label="C4"><span class="pitch">C4</span><kbd>A</kbd></button>
+            <button class="key black mobile-key" type="button" data-midi="61" data-key="w" aria-label="C♯4" style="--key-position:1"><kbd>W</kbd></button>
+            <button class="key white mobile-key" type="button" data-midi="62" data-key="s" aria-label="D4"><span class="pitch">D4</span><kbd>S</kbd></button>
+            <button class="key black mobile-key" type="button" data-midi="63" data-key="e" aria-label="D♯4" style="--key-position:2"><kbd>E</kbd></button>
+            <button class="key white mobile-key" type="button" data-midi="64" data-key="d" aria-label="E4"><span class="pitch">E4</span><kbd>D</kbd></button>
+            <button class="key white mobile-key" type="button" data-midi="65" data-key="f" aria-label="F4"><span class="pitch">F4</span><kbd>F</kbd></button>
+            <button class="key black mobile-key" type="button" data-midi="66" data-key="t" aria-label="F♯4" style="--key-position:4"><kbd>T</kbd></button>
+            <button class="key white mobile-key" type="button" data-midi="67" data-key="g" aria-label="G4"><span class="pitch">G4</span><kbd>G</kbd></button>
+            <button class="key black mobile-key" type="button" data-midi="68" data-key="z" aria-label="G♯4" style="--key-position:5"><kbd>Z</kbd></button>
+            <button class="key white mobile-key" type="button" data-midi="69" data-key="h" aria-label="A4"><span class="pitch">A4</span><kbd>H</kbd></button>
+            <button class="key black mobile-key" type="button" data-midi="70" data-key="u" aria-label="A♯4" style="--key-position:6"><kbd>U</kbd></button>
+            <button class="key white mobile-key" type="button" data-midi="71" data-key="j" aria-label="B4"><span class="pitch">B4</span><kbd>J</kbd></button>
+            <button class="key white" type="button" data-midi="72" data-key="k" aria-label="C5"><span class="pitch">C5</span><kbd>K</kbd></button>
+            <button class="key black" type="button" data-midi="73" aria-label="C♯5" style="--key-position:8"><kbd></kbd></button>
+            <button class="key white" type="button" data-midi="74" aria-label="D5"><span class="pitch">D5</span><kbd></kbd></button>
+            <button class="key black" type="button" data-midi="75" aria-label="D♯5" style="--key-position:9"><kbd></kbd></button>
+            <button class="key white" type="button" data-midi="76" aria-label="E5"><span class="pitch">E5</span><kbd></kbd></button>
+            <button class="key white" type="button" data-midi="77" aria-label="F5"><span class="pitch">F5</span><kbd></kbd></button>
+            <button class="key black" type="button" data-midi="78" aria-label="F♯5" style="--key-position:11"><kbd></kbd></button>
+            <button class="key white" type="button" data-midi="79" aria-label="G5"><span class="pitch">G5</span><kbd></kbd></button>
+            <button class="key black" type="button" data-midi="80" aria-label="G♯5" style="--key-position:12"><kbd></kbd></button>
+            <button class="key white" type="button" data-midi="81" aria-label="A5"><span class="pitch">A5</span><kbd></kbd></button>
+            <button class="key black" type="button" data-midi="82" aria-label="A♯5" style="--key-position:13"><kbd></kbd></button>
+            <button class="key white" type="button" data-midi="83" aria-label="B5"><span class="pitch">B5</span><kbd></kbd></button>
+            <button class="key white" type="button" data-midi="84" aria-label="C6"><span class="pitch">C6</span><kbd></kbd></button>
+            <button class="key black" type="button" data-midi="85" aria-label="C♯6" style="--key-position:15"><kbd></kbd></button>
+            <button class="key white" type="button" data-midi="86" aria-label="D6"><span class="pitch">D6</span><kbd></kbd></button>
+            <button class="key black" type="button" data-midi="87" aria-label="D♯6" style="--key-position:16"><kbd></kbd></button>
+            <button class="key white" type="button" data-midi="88" aria-label="E6"><span class="pitch">E6</span><kbd></kbd></button></div>
+    </div>
+    </div>
+    <a class="scroll" href="#sequencer">sequencer <img class="light-art" src="/assets/down.svg" alt="" width="14" height="14"><img class="dark-art" src="/assets/down-dark.svg" alt="" width="14" height="14"></a>
+</section>
+<section class="sequencer pad" id="sequencer" tabindex="-1">
+    <h2 class="display-title">create your own loop</h2>
+    <p>Play a note on the synth, then tap an empty step to add it. Tap an active step to clear it.<br>Or press record on the synth and play notes to fill the steps in order. Press play loop to hear the sequence with your current synth sound.</p>
+    <div class="steps"><button type="button" class="step" aria-pressed="true"><span>01</span><strong>C4</strong></button>
+            <button type="button" class="step" aria-pressed="false"><span>02</span><strong>–</strong></button>
+            <button type="button" class="step" aria-pressed="false"><span>03</span><strong>–</strong></button>
+            <button type="button" class="step" aria-pressed="false"><span>04</span><strong>–</strong></button>
+            <button type="button" class="step" aria-pressed="true"><span>05</span><strong>F4</strong></button>
+            <button type="button" class="step" aria-pressed="false"><span>06</span><strong>–</strong></button>
+            <button type="button" class="step" aria-pressed="false"><span>07</span><strong>–</strong></button>
+            <button type="button" class="step" aria-pressed="false"><span>08</span><strong>–</strong></button>
+            <button type="button" class="step" aria-pressed="true"><span>09</span><strong>D5</strong></button>
+            <button type="button" class="step" aria-pressed="false"><span>10</span><strong>–</strong></button>
+            <button type="button" class="step" aria-pressed="false"><span>11</span><strong>–</strong></button>
+            <button type="button" class="step" aria-pressed="false"><span>12</span><strong>–</strong></button>
+            <button type="button" class="step" aria-pressed="true"><span>13</span><strong>E4</strong></button>
+            <button type="button" class="step" aria-pressed="false"><span>14</span><strong>–</strong></button>
+            <button type="button" class="step" aria-pressed="false"><span>15</span><strong>–</strong></button>
+            <button type="button" class="step" aria-pressed="false"><span>16</span><strong>–</strong></button></div>
+    <div class="loop-controls">
+        <button type="button" class="pill accent" id="loop-toggle">play loop</button>
+        <span id="bpm">120 BPM</span>
+        <button type="button" id="slower" aria-label="Lower tempo">−</button>
+        <button type="button" id="faster" aria-label="Raise tempo">+</button>
+    </div>
+    <p class="loop-status" id="loop-status" role="status"></p>
+    <p class="mobile-instruction instrument-note">A browser synth inspired by the OP-1.<br>Not the original sound engine.</p>
+</section>
+</main>
+<footer class="footer pad"><div>
+    <a href="legal-notice.html">legal notice</a><a href="privacy-policy.html">privacy policy</a>
+</div></footer>
+</div>
+</div>
+<dialog class="contact" id="contact" aria-labelledby="contact-title">
+    <form id="contact-form" method="get">
+        <div class="contact-head"><h2 id="contact-title">contact me!</h2><button type="button" id="close-contact" class="round" aria-label="Close contact form"><img src="/assets/close.svg" alt="" width="20" height="20"></button></div>
+        <p>This form is a demo. To reach me, <a href="mailto:kyra.bauer@students.fhgr.ch">send an email</a>.</p>
+        <label for="name">name*</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">e-mail*</label>
+        <input name="email" type="email" id="email" autocomplete="email" required>
+
+        <label for="message">message*</label>
+        <textarea name="message" id="message" rows="3" required></textarea>
+
+        <div class="contact-actions"><small>* required fields</small>
+        <button type="submit" class="pill">test form</button>
+        </div>
+        <p class="contact-status" id="contact-status" role="status"></p>
+    </form>
+</dialog>
+</body>
+</html>

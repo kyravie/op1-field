@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An independent student project about the teenage engineering OP–1 field.">
+<title>privacy policy · OP–1 field</title>
+<link rel="icon" type="image/x-icon" href="/assets/Favicon/favicon.ico">
+<script src="/site.js?v=3"></script>
+<link rel="stylesheet" href="/style.css?v=2">
+<link rel="stylesheet" href="/vendor/lenis/lenis.css">
+<script src="/vendor/lenis/lenis.min.js" defer></script>
+<script src="/motion.js?v=2" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="dock" aria-label="Main navigation">
+    <ul>
+        <li><a href="index.html">the device</a></li>
+        <li><a href="play.html">play</a></li>
+        <li><a href="aboutme.html">about me</a></li>
+        <li><button type="button" id="open-contact">contact</button></li>
+    </ul>
+</nav>
+<div class="page-content">
+<div class="page-inner">
+<header class="header pad">
+    <a class="brand" href="index.html">teenage engineering <span>op–1 field_</span></a>
+    <button class="round" type="button" id="theme" aria-label="Toggle light/dark mode">
+    <img class="light-art" src="/assets/moon.svg" alt="Mond" width="24" height="24">
+    <img class="dark-art" src="/assets/sun.svg" alt="Sonne" width="24" height="24"></button>
+</header>
+<main id="main">
+    <div class="notice-title pad"><h1>privacy policy_</h1></div>
+    <article class="notice-body">
+        <section><h2>Who is responsible</h2><p>Kyra Bauer, student<br>E-mail: <a href="mailto:kyra.bauer@students.fhgr.ch">kyra.bauer@students.fhgr.ch</a></p></section>
+        <section><h2>Scope of this notice</h2><p>This notice describes the features of this student project.</p></section>
+        <section><h2>Theme preference</h2><p>When you change the theme, the browser stores your choice locally under teenage-engineering-op1-theme. This keeps your preference between visits. You can remove it by clearing this website’s browser data.</p></section>
+        <section><h2>Browser synthesizer</h2><p>The Playground generates sound in your browser with the Web Audio API. The current prototype does not record your microphone or upload the notes you play.</p></section>
+        <section><h2>Contact</h2><p>The contact form in this student prototype is a demo and does not send messages.</p></section>
+    </article>
+</main>
+<footer class="footer pad"><div>
+    <a href="legal-notice.html">legal notice</a><a href="privacy-policy.html" aria-current="page">privacy policy</a>
+</div></footer>
+</div>
+</div>
+<dialog class="contact" id="contact" aria-labelledby="contact-title">
+    <form id="contact-form" method="get">
+        <div class="contact-head"><h2 id="contact-title">contact me!</h2><button type="button" id="close-contact" class="round" aria-label="Close contact form"><img src="/assets/close.svg" alt="" width="20" height="20"></button></div>
+        <p>This form is a demo. To reach me, <a href="mailto:kyra.bauer@students.fhgr.ch">send an email</a>.</p>
+        <label for="name">name*</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">e-mail*</label>
+        <input name="email" type="email" id="email" autocomplete="email" required>
+
+        <label for="message">message*</label>
+        <textarea name="message" id="message" rows="3" required></textarea>
+
+        <div class="contact-actions"><small>* required fields</small>
+            <button type="submit" class="pill">test form</button>
+        </div>
+        <p class="contact-status" id="contact-status" role="status"></p>
+    </form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An independent student project about the teenage engineering OP–1 field.">
+<title>About me · OP–1 field</title>
+<link rel="icon" type="image/x-icon" href="/assets/Favicon/favicon.ico">
+<script src="/site.js?v=3"></script>
+<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/vendor/lenis/lenis.css">
+<script src="/vendor/lenis/lenis.min.js" defer></script>
+<script src="/motion.js?v=2" defer></script>
+
+</head>
+<body class="page-about">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="dock" aria-label="Main navigation">
+    <ul>
+        <li><a href="index.html">the device</a></li>
+        <li><a href="play.html">play</a></li>
+        <li><a href="aboutme.html" aria-current="page">about me</a></li>
+        <li><button type="button" id="open-contact">contact</button></li>
+    </ul>
+</nav>
+<div class="page-content">
+<div class="page-inner">
+<header class="header pad">
+    <a class="brand" href="index.html">teenage engineering <span>op–1 field_</span></a>
+    <button class="round" type="button" id="theme" aria-label="Toggle light/dark mode"><img class="light-art" src="/assets/moon.svg" alt="" width="24" height="24"><img class="dark-art" src="/assets/sun.svg" alt="" width="24" height="24"></button>
+</header>
+<main id="main">
+<section class="hero about-hero">
+    <canvas class="hero-ascii" aria-hidden="true"></canvas>
+    <h1 class="display-title">
+        <span class="about-title">about</span>
+        <span class="about-me">me</span>
+    </h1>
+    <img class="portrait" src="/assets/about-portrait.png" alt="Kyra" width="1024" height="768" fetchpriority="high">
+</section>
+<section class="bio pad">
+    <div class="identity"><h2>kyra<br>student + music producer</h2><p>module interactive media<br>independent student project</p></div>
+    <div class="bio-text">
+        <p>I’m Kyra, a student and music producer. Music is a big part of my life. I can spend hours shaping a sound or figuring out how a track was made.</p>
+        <p>The OP-1 has been on my wishlist for a while. Its mix of synths, sampling, and tape recording makes me curious to try a different way of making music. I’d love to own one someday.</p>
+        <p>This website was created for the Interactive Media module as part of my studies. It’s an independent student project and a tribute to the OP-1.</p>
+    </div>
+</section>
+</main>
+<footer class="footer pad"><div>
+    <a href="legal-notice.html">legal notice</a>
+    <a href="privacy-policy.html">privacy policy</a>
+</div></footer>
+</div>
+</div>
+<dialog class="contact" id="contact" aria-labelledby="contact-title">
+    <form id="contact-form" method="get">
+        <div class="contact-head"><h2 id="contact-title">contact me!</h2><button type="button" id="close-contact" class="round" aria-label="Close contact form"><img src="/assets/close.svg" alt="" width="20" height="20"></button></div>
+        <p>This form is a demo. To reach me, <a href="mailto:kyra.bauer@students.fhgr.ch">send an email</a>.</p>
+        <label for="name">name*</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">e-mail*</label>
+        <input name="email" type="email" id="email" autocomplete="email" required>
+
+        <label for="message">message*</label>
+        <textarea name="message" id="message" rows="3" required></textarea>
+
+        <div class="contact-actions"><small>* required fields</small>
+            <button type="submit" class="pill">test form</button>
+        </div>
+        <p class="contact-status" id="contact-status" role="status"></p>
+    </form>
+</dialog>
+</body>
+</html>
