@@ -181,7 +181,6 @@ document.querySelectorAll('.knob input').forEach(input => {
     function update() {
         const value = input.valueAsNumber;
         settings[parameter] = value;
-        input.style.setProperty('--slider-fill', `${(value - min) / (max - min) * 100}%`);
         const delta = (value - Number(input.defaultValue)) / (max - min);
         control.style.setProperty('--angle', `${delta * 285}deg`);
         if (parameter === 'filter') {
@@ -189,9 +188,7 @@ document.querySelectorAll('.knob input').forEach(input => {
         } else if (parameter === 'sound') {
             output.textContent = value.toFixed(2);
         } else {
-            const seconds = Number(value.toFixed(3));
-            const decimals = seconds === Number(seconds.toFixed(2)) ? 2 : 3;
-            output.textContent = seconds.toFixed(decimals) + ' s';
+            output.textContent = value.toFixed(3) + ' s';
         }
         input.setAttribute('aria-valuetext', output.textContent);
     }
@@ -201,7 +198,6 @@ document.querySelectorAll('.knob input').forEach(input => {
 
 volumeControl.addEventListener('input', () => {
     const volume = Number(volumeControl.value);
-    volumeControl.style.setProperty('--slider-fill', `${volume * 100}%`);
     if (master) master.gain.setTargetAtTime(volume * .48, context.currentTime, .02);
 });
 

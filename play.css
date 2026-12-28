@@ -80,41 +80,14 @@
     font-size: 12px;
     font-weight: 600;
 }
-/* Slider individuell gestalten: farbige Linie zeigt den eingestellten Wert. */
+/* Normale Browser-Slider mit passender Farbe. */
 input[type="range"] {
     width: 100%;
     min-width: 0;
     height: 32px;
-    display: block;
     margin: 0;
-    appearance: none;
-    background: linear-gradient(
-            to right,
-            var(--slider-ink, var(--ink)) 0 var(--slider-fill, 65%),
-            var(--slider-line, var(--line)) var(--slider-fill, 65%) 100%
-        )
-        center / 100% 2px no-repeat;
+    accent-color: var(--ink);
 }
-input[type="range"]:hover {
-    background-size: 100% 3px;
-}
-/* Runder Slider-Griff für Chrome, Safari und Firefox. */
-input[type="range"]::-webkit-slider-thumb {
-    appearance: none;
-    width: 12px;
-    height: 12px;
-    border: 0;
-    border-radius: 50%;
-    background: var(--slider-ink, var(--ink));
-}
-input[type="range"]::-moz-range-thumb {
-    width: 12px;
-    height: 12px;
-    border: 0;
-    border-radius: 50%;
-    background: var(--slider-ink, var(--ink));
-}
-
 /* Gehäuse des Synths: Hintergrund, Rundung, Schatten und Innenabstände. */
 .instrument {
     color: #101012;
@@ -199,13 +172,10 @@ input[type="range"]::-moz-range-thumb {
         2px 26% no-repeat;
     transform: rotate(var(--angle, 0deg));
 }
-/* Bedienfläche der Slider vergrössern und ihre Farben im Dark Mode anpassen. */
+/* Grössere Bedienfläche und dunkle Farbe auf dem hellen Synth. */
 .knob input[type="range"] {
     height: 44px;
-}
-[data-theme="dark"] .knob input[type="range"] {
-    --slider-ink: #101012;
-    --slider-line: #686865;
+    accent-color: #101012;
 }
 /* Bedienelemente für Aufnahme, Wiedergabe, Oktaven und Wellenformen ausrichten. */
 .synth-controls {
