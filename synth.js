@@ -21,7 +21,7 @@ let wave = 'sine';
 let lastNote = 60;
 let octave = 0;
 let tempo = 120;
-let timer = null;
+let timer;
 let transport = 'idle';
 let loopRequest = 0; // Ignore playback requests after stop.
 let recordIndex = null; // null means recording is off.
@@ -29,7 +29,6 @@ let context;
 let master;
 
 const voices = new Set();
-const pressedKeys = new Map();
 
 function noteName(note) {
     return pitchNames[note % 12] + (Math.floor(note / 12) - 1);
@@ -43,26 +42,21 @@ function showPatch() {
     showStatus(`SYNTH / ${waveNames[wave]}`);
 }
 
-async function startAudio() {
-    if (!context) {
-        // Enable music playback on mobile.
-        if (navigator.audioSession) {
-            try { navigator.audioSession.type = 'playback'; } catch {}
-        }
-        const Audio = window.AudioContext || window.webkitAudioContext;
-        if (!Audio) throw new Error('Web Audio is unavailable');
-        context = new Audio();
-        master = context.createGain();
-        master.gain.value = Number(volumeControl.value) * .48;
-        master.connect(context.destination);
-    }
-    if (context.state !== 'running') await context.resume();
-    if (context.state !== 'running') throw new Error('Audio could not start');
-}
-
-async function withAudio(action) {
+async function startAudio(action) {
     try {
-        await startAudio();
+        if (!context) {
+            // Enable music playback on mobile.
+            if (navigator.audioSession) {
+                try { navigator.audioSession.type = 'playback'; } catch {}
+            }
+            const Audio = window.AudioContext || window.webkitAudioContext;
+            context = new Audio();
+            master = context.createGain();
+            master.gain.value = Number(volumeControl.value) * .48;
+            master.connect(context.destination);
+        }
+        if (context.state !== 'running') await context.resume();
+        if (context.state !== 'running') throw new Error('Audio could not start');
         if (action) action();
         return true;
     } catch {
@@ -146,21 +140,15 @@ function enterNote(key) {
         updateSteps();
         updateTransportButtons();
     }
-    withAudio(() => playNote(note));
-}
-
-function highlight(key) {
-    clearTimeout(pressedKeys.get(key));
-    key.classList.add('is-playing');
-    pressedKeys.set(key, setTimeout(() => {
-        key.classList.remove('is-playing');
-        pressedKeys.delete(key);
-    }, 220));
+    startAudio(() => playNote(note));
 }
 
 for (const key of keys) {
+    let highlightTimer;
     key.addEventListener('click', () => {
-        highlight(key);
+        clearTimeout(highlightTimer);
+        key.classList.add('is-playing');
+        highlightTimer = setTimeout(() => key.classList.remove('is-playing'), 220);
         enterNote(key);
     });
 }
@@ -183,11 +171,10 @@ waveButtons.forEach(button => button.addEventListener('click', () => {
 document.querySelectorAll('.knob input').forEach(input => {
     const parameter = input.id;
     const control = input.closest('label');
-    const output = control.querySelector('output');
+    const output = control.querySelector('.knob-value');
     const dial = control.querySelector('.dial');
     const min = Number(input.min);
     const max = Number(input.max);
-    const step = Number(input.step);
     let drag;
 
     function update() {
@@ -197,15 +184,15 @@ document.querySelectorAll('.knob input').forEach(input => {
         const delta = (value - Number(input.defaultValue)) / (max - min);
         control.style.setProperty('--angle', `${delta * 285}deg`);
         if (parameter === 'filter') {
-            output.value = (value / 1000).toFixed(1) + ' kHz';
+            output.textContent = (value / 1000).toFixed(1) + ' kHz';
         } else if (parameter === 'sound') {
-            output.value = value.toFixed(2);
+            output.textContent = value.toFixed(2);
         } else {
             const seconds = Number(value.toFixed(3));
             const decimals = seconds === Number(seconds.toFixed(2)) ? 2 : 3;
-            output.value = seconds.toFixed(decimals) + ' s';
+            output.textContent = seconds.toFixed(decimals) + ' s';
         }
-        input.setAttribute('aria-valuetext', output.value);
+        input.setAttribute('aria-valuetext', output.textContent);
     }
     input.addEventListener('input', update);
     update();
@@ -219,10 +206,8 @@ document.querySelectorAll('.knob input').forEach(input => {
     });
     dial.addEventListener('pointermove', event => {
         if (!drag || !dial.hasPointerCapture(event.pointerId)) return;
-        const value = drag.start + (drag.y - event.clientY) * (max - min) / 160;
-        const snapped = min + Math.round((value - min) / step) * step;
-        input.valueAsNumber = Math.max(min, Math.min(max, Number(snapped.toFixed(3))));
-        input.dispatchEvent(new Event('input', {bubbles: true}));
+        input.valueAsNumber = drag.start + (drag.y - event.clientY) * (max - min) / 160;
+        update();
     });
     dial.addEventListener('lostpointercapture', () => { drag = undefined; });
 });
@@ -236,7 +221,7 @@ volumeControl.addEventListener('input', () => {
 audioTest.addEventListener('click', async () => {
     audioTest.disabled = true;
     showStatus('CHECKING AUDIO');
-    await withAudio(() => {
+    await startAudio(() => {
         showStatus('AUDIO / OK');
         [60, 64, 67].forEach((note, i) => playNote(note, .12, i * .16));
     });
@@ -270,7 +255,7 @@ async function startLoop() {
     transport = 'starting';
     loopStatus.textContent = 'Starting audio…';
     updateTransportButtons();
-    const readyToPlay = await withAudio();
+    const readyToPlay = await startAudio();
     if (request !== loopRequest) return;
     transport = readyToPlay ? 'playing' : 'idle';
     loopStatus.textContent = readyToPlay ? '' : 'Audio could not start. Try check audio.';
@@ -281,7 +266,6 @@ async function startLoop() {
 function stopLoop() {
     loopRequest += 1;
     clearTimeout(timer);
-    timer = null;
     transport = 'idle';
     recordIndex = null;
     stepButtons.forEach(button => button.classList.remove('is-current'));

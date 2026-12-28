@@ -1,42 +1,43 @@
-/* Prevent zoom on double tap */
-.page-play :is(button, a) {
-    touch-action: manipulation;
-}
-
-/* Instrument colours */
+/* Farben des Synth-Gehäuses und seiner Rahmen. */
 :root {
     --case: #e2e2e2;
     --case-line: #979795;
     --case-edge: #c7c7c7;
 }
 
+/* Passt die Gehäusefarben im Dark Mode an. */
 :root[data-theme="dark"] {
     --case: #c7c7c3;
     --case-line: #a5a5a0;
     --case-edge: #b1b1ae;
 }
 
-.mobile-instruction {
-    display: none;
+/* Touch-Bedienung: verhindert störendes Zoomen beim schnellen Doppeltippen auf Links und Buttons. */
+.page-play :is(button, a) {
+    touch-action: manipulation;
 }
 
+/* Hinweis: Der Browser-Synth ist keine Kopie der OP-1-Soundengine. */
+.instrument-note {
+    color: var(--muted);
+}
+
+/* Rahmen als Hover-Effekt für spielbare Tasten und Sequencer-Steps. */
 :is(.step, .key):not(:disabled):hover {
     box-shadow: inset 0 0 0 1px currentColor;
 }
 
-.waves .pill[aria-pressed="true"] {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-}
-
-/* Playground layout */
+/* Der Hero wächst mit dem Synth, wenn der Bildschirm zu niedrig ist. */
 .play-hero {
+    container-type: normal;
+    height: auto;
+    min-height: calc(100cqh - var(--header-height));
     display: grid;
     place-items: center;
-    padding-bottom: 54px;
+    padding: 8px 0 54px;
 }
 .play-stage {
-    width: 100cqw;
+    width: 100%;
 }
 .play-hero .scroll {
     bottom: 4px;
@@ -45,12 +46,13 @@
     position: absolute;
     z-index: -1;
     left: 17.86%;
-    top: calc(22 * var(--unit));
-    font-size: calc(493 * var(--unit));
+    top: 1.5vw;
+    font-size: 33vw;
     opacity: 0.065;
     scale: 1.14 1;
     transform-origin: left;
 }
+/* Einheitliche Breite von Anleitung und Instrument; zentriert ausrichten. */
 .play-intro,
 .instrument {
     width: 76.39%;
@@ -63,21 +65,23 @@
     gap: 16px;
     margin-bottom: clamp(14px, 2.5cqh, 36px);
 }
+/* Audio-Testbutton und Lautstärkeregler nebeneinander platzieren. */
 .audio-controls {
     display: flex;
     align-items: center;
-    gap: calc(24 * var(--unit));
+    gap: 1.6vw;
 }
 #audio-test {
-    min-width: max(105px, calc(160 * var(--unit)));
+    min-width: clamp(105px, 10.6vw, 200px);
     white-space: nowrap;
 }
 .volume {
-    width: calc(160 * var(--unit));
+    width: clamp(105px, 10.6vw, 200px);
     font-size: 12px;
     font-weight: 600;
 }
-:is(.volume, .knob) input {
+/* Slider individuell gestalten: farbige Linie zeigt den eingestellten Wert. */
+input[type="range"] {
     width: 100%;
     min-width: 0;
     height: 32px;
@@ -91,10 +95,11 @@
         )
         center / 100% 2px no-repeat;
 }
-:is(.volume, .knob) input:hover {
+input[type="range"]:hover {
     background-size: 100% 3px;
 }
-:is(.volume, .knob) input::-webkit-slider-thumb {
+/* Runder Slider-Griff für Chrome, Safari und Firefox. */
+input[type="range"]::-webkit-slider-thumb {
     appearance: none;
     width: 12px;
     height: 12px;
@@ -102,7 +107,7 @@
     border-radius: 50%;
     background: var(--slider-ink, var(--ink));
 }
-:is(.volume, .knob) input::-moz-range-thumb {
+input[type="range"]::-moz-range-thumb {
     width: 12px;
     height: 12px;
     border: 0;
@@ -110,46 +115,51 @@
     background: var(--slider-ink, var(--ink));
 }
 
+/* Gehäuse des Synths: Hintergrund, Rundung, Schatten und Innenabstände. */
 .instrument {
-    --instrument-unit: var(--unit);
     color: #101012;
     background: var(--case);
-    border-radius: calc(16 * var(--instrument-unit));
-    box-shadow: 0 calc(7 * var(--instrument-unit)) var(--case-edge);
-    padding: calc(18 * var(--instrument-unit)) calc(19 * var(--instrument-unit)) calc(42 * var(--instrument-unit));
+    border-radius: 16px;
+    box-shadow: 0 6px var(--case-edge);
+    padding: 1.2vw 1.25vw 2.8vw;
     position: relative;
 }
+/* Oberer Synth-Bereich: Lautsprecher, Display und Regler im Grid anordnen. */
 .instrument-top {
     display: grid;
-    grid-template-columns: calc(112 * var(--instrument-unit)) calc(376 * var(--instrument-unit)) 1fr;
+    grid-template-columns: 10% 34% minmax(0, 1fr);
     align-items: center;
-    gap: calc(13 * var(--instrument-unit));
+    gap: 0.9vw;
 }
+/* Lautsprecher-Grafik in ihrer Zelle zentrieren. */
 .speaker {
     display: grid;
     place-items: center;
 }
 .speaker img {
-    width: calc(94 * var(--instrument-unit));
+    width: 84%;
 }
+/* Dunkles Display mit weisser Statusanzeige und grüner ASCII-Grafik. */
 .display {
-    min-height: calc(125 * var(--instrument-unit));
+    min-height: 8.3vw;
     border-radius: 4px;
     background: #101012;
     color: white;
     font-size: clamp(9px, 0.68vw, 13px);
     font-weight: 500;
-    padding: calc(13 * var(--instrument-unit)) calc(16 * var(--instrument-unit));
+    padding: 0.9vw 1vw;
 }
 .display pre {
     margin-top: 7px;
     color: var(--accent);
     font: inherit;
 }
+/* Vier Drehregler mit Beschriftung und eingestelltem Wert als Grid. */
 .knobs {
     display: grid;
-    grid-template-columns: repeat(4, calc(100 * var(--instrument-unit)));
-    gap: calc(25 * var(--instrument-unit));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 80%;
+    gap: 1.6vw;
     font-size: clamp(10px, 0.79vw, 14px);
     font-weight: 600;
 }
@@ -157,19 +167,21 @@
     position: relative;
     display: grid;
     justify-items: center;
-    gap: calc(4 * var(--instrument-unit));
+    gap: 4px;
 }
+/* Runder Drehregler: Mausbewegung nach oben/unten und direkte Touch-Bedienung. */
 .dial {
     position: relative;
     align-self: start;
-    width: calc(48 * var(--instrument-unit));
-    height: calc(48 * var(--instrument-unit));
+    width: 3.2vw;
+    height: 3.2vw;
     border-radius: 50%;
     background: #101012;
-    margin-bottom: calc(5 * var(--instrument-unit));
+    margin-bottom: 5px;
     cursor: ns-resize;
     touch-action: none;
 }
+/* Individuelle Farben der Drehregler für Filter, Attack und Release. */
 .knob[for="filter"] .dial {
     background: #9a714b;
 }
@@ -179,6 +191,7 @@
 .knob[for="release"] .dial {
     background: #d2471d;
 }
+/* Weisser Strich auf dem Drehregler, der sich mit dem vom JavaScript gesetzten Winkel dreht. */
 .dial::after {
     content: "";
     position: absolute;
@@ -188,50 +201,55 @@
         clamp(2px, 0.2vw, 3px) 26% no-repeat;
     transform: rotate(var(--angle, 0deg));
 }
-.knob input {
+/* Bedienfläche der Slider vergrössern und ihre Farben im Dark Mode anpassen. */
+.knob input[type="range"] {
     height: 44px;
 }
-[data-theme="dark"] .knob input {
+[data-theme="dark"] .knob input[type="range"] {
     --slider-ink: #101012;
     --slider-line: #686865;
 }
+/* Bedienelemente für Aufnahme, Wiedergabe, Oktaven und Wellenformen ausrichten. */
 .synth-controls {
     display: flex;
     align-items: center;
-    gap: calc(10 * var(--instrument-unit));
-    margin: calc(10 * var(--instrument-unit)) calc(8 * var(--instrument-unit));
-    min-height: calc(44 * var(--instrument-unit));
+    gap: 10px;
+    margin: 10px 8px;
+    min-height: 44px;
 }
+/* Transport- und Wellenform-Buttons in Flexbox-Reihen verteilen. */
 .transport,
 .waves {
     display: flex;
-    gap: calc(8 * var(--instrument-unit));
+    gap: 8px;
     align-items: center;
 }
 .transport {
-    gap: calc(20 * var(--instrument-unit));
+    gap: 1.3vw;
 }
+/* Einheitliche und ausreichend grosse Buttons mit Kontrast zum Gehäuse. */
 .instrument :is(.round, .pill) {
-    min-height: max(44px, calc(44 * var(--instrument-unit)));
+    min-height: max(44px, 2.9vw);
     background: white;
     color: #101012;
     border-color: var(--case-line);
 }
 .instrument .round {
-    width: max(44px, calc(44 * var(--instrument-unit)));
+    width: max(44px, 2.9vw);
 }
 .instrument :focus-visible {
     outline-color: #101012;
 }
 .transport img {
-    width: calc(20 * var(--instrument-unit));
-    min-width: 15px;
+    width: clamp(15px, 1.3vw, 26px);
 }
+/* Aktive Transport- und Wellenform-Buttons grün hervorheben. */
 .instrument :is(.pill, .round)[aria-pressed="true"] {
     background: var(--accent);
 }
+/* Wellenform-Buttons mit gleichmässiger Breite und kleinen Symbolen. */
 .waves .pill {
-    width: calc(117 * var(--instrument-unit));
+    width: 7.7vw;
     padding: 0 6px;
     gap: 4px;
     font-size: clamp(9px, 0.66vw, 13px);
@@ -239,13 +257,18 @@
 .waves img {
     width: 12px;
 }
-/* Piano keyboard */
+.waves .pill[aria-pressed="true"] {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+/* Klaviatur: weisse Tasten als Grid, schwarze Tasten darüber positioniert. */
 .keyboard {
     --white-count: 17;
     width: 96%;
     display: grid;
     grid-template-columns: repeat(var(--white-count), 1fr);
-    padding-top: calc(63 * var(--instrument-unit));
+    padding-top: 4.2vw;
     position: relative;
     touch-action: manipulation;
 }
@@ -254,22 +277,22 @@
     font-size: clamp(8px, 0.66vw, 12px);
     min-width: 0;
     position: relative;
+    border: 1px solid var(--case-line);
+    isolation: isolate;
 }
 .key kbd {
     font: inherit;
 }
+/* Weisse Tasten: gleichmässige Höhe, Beschriftung unten, abgerundete weisse Innenfläche. */
 .key.white {
     background: transparent;
-    border: 1px solid var(--case-line);
-    padding: 0;
-    height: calc(125 * var(--instrument-unit));
+    padding: 0 0 1vw;
+    height: 8.3vw;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
     gap: 1px;
-    padding-bottom: calc(15 * var(--instrument-unit));
-    isolation: isolate;
 }
 .key.white::before {
     content: "";
@@ -280,18 +303,17 @@
     border-radius: 999px;
     z-index: -1;
 }
+/* Schwarze Tasten: anhand ihrer Position über den weissen Tasten platzieren. */
 .key.black {
     position: absolute;
     top: 0;
     left: calc(var(--key-position) * 100% / var(--white-count));
     transform: translateX(-50%);
     width: calc(100% / var(--white-count));
-    height: calc(63 * var(--instrument-unit));
+    height: 4.2vw;
     display: grid;
     place-items: center;
     color: white;
-    border: 1px solid var(--case-line);
-    isolation: isolate;
 }
 .key.black::before {
     content: "";
@@ -302,32 +324,34 @@
     border-radius: 50%;
     z-index: -1;
 }
+/* Angeschlagene Tasten kurz grün markieren. */
 .key.is-playing::before {
     background: var(--accent);
 }
 .key.black.is-playing {
     color: #101012;
 }
-/* Sequencer and transport */
+/* Sequencer: Überschrift, Anleitung und 16 Steps zum Erstellen eines Loops. */
 .sequencer {
-    padding-top: calc(38 * var(--unit));
-    padding-bottom: calc(97 * var(--unit));
+    padding-top: 2.5vw;
+    padding-bottom: 6.5vw;
 }
 .sequencer h2 {
     font-size: clamp(36px, 5.35vw, 106px);
 }
 .sequencer p {
-    margin-top: calc(32 * var(--unit));
+    margin-top: 2vw;
 }
+/* 16 Sequencer-Steps in einem gleichmässigen Raster nebeneinander anordnen. */
 .steps {
     display: grid;
     grid-template-columns: repeat(16, 1fr);
-    gap: calc(24 * var(--unit));
-    margin-top: calc(32 * var(--unit));
+    gap: 1.6vw;
+    margin-top: 2vw;
 }
+/* Einzelner Step: Nummer oben, Note unten, Rahmen und Grösse. */
 .step {
-    height: calc(84 * var(--unit));
-    min-height: 54px;
+    height: max(54px, 5.6vw);
     border: 1px solid var(--line);
     border-radius: 8px;
     display: flex;
@@ -344,6 +368,7 @@
 .step strong {
     font-weight: 600;
 }
+/* Belegte Steps grün zeigen und den aktuell abgespielten Step umranden. */
 .step[aria-pressed="true"] {
     background: var(--accent);
     color: #101010;
@@ -356,11 +381,12 @@
     outline: 3px double currentColor;
     outline-offset: 3px;
 }
+/* Play-Loop-Button und Tempo-Steuerung in einer Reihe ausrichten. */
 .loop-controls {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-top: calc(36 * var(--unit));
+    margin-top: 2.4vw;
     font-size: 14px;
     font-weight: 500;
 }
@@ -372,6 +398,7 @@
     min-height: 44px;
     min-width: 44px;
 }
+/* Platz für Rückmeldungen zum Loop reservieren. */
 .sequencer .loop-status {
     margin-top: 8px;
     min-height: 1.5em;
@@ -379,16 +406,9 @@
     font-size: 13px;
 }
 
-/* Mobile layout */
+/* Mobile Ansicht bis 900px: Synth und Sequencer an den kleineren Bildschirm anpassen. */
 @media (max-width: 900px) {
-    .desktop-instruction {
-        display: none !important;
-    }
-
-    .mobile-instruction {
-        display: block;
-    }
-
+    /* Hero und Hintergrundschriftzug für das mobile Layout anpassen. */
     .play-hero {
         padding: 0 0 8px;
     }
@@ -402,6 +422,7 @@
         font-size: clamp(80px, 27vw, 210px);
         transform-origin: right;
     }
+    /* Anleitung und Instrument auf die verfügbare Breite begrenzen. */
     .play-intro,
     .instrument {
         width: min(100%, 620px);
@@ -410,6 +431,7 @@
         display: block;
         margin-bottom: 12px;
     }
+    /* Audio-Check und Lautstärke für schmale Bildschirme anpassen. */
     .audio-controls {
         margin-top: 8px;
         gap: 16px;
@@ -420,14 +442,14 @@
     .volume {
         width: min(160px, calc(100% - 148px));
     }
-    .volume input {
+    .volume input[type="range"] {
         height: 44px;
     }
+    /* Gehäuse kompakt darstellen und seitliche Abstände verkleinern. */
     .instrument {
-        --instrument-unit: 1px;
         padding: 12px clamp(6px, 2.4vw, 12px) 18px;
-        border-radius: 16px;
     }
+    /* Lautsprecher und Display nebeneinander, darunter vier Drehregler. */
     .instrument-top {
         grid-template-columns: 1fr 3.5fr;
         gap: 8px;
@@ -442,6 +464,7 @@
         font-size: 10px;
     }
     .knobs {
+        width: 100%;
         grid-column: 1/-1;
         grid-template-columns: repeat(4, 1fr);
         gap: 3px;
@@ -451,6 +474,7 @@
         width: clamp(28px, 12vw, 48px);
         height: clamp(28px, 12vw, 48px);
     }
+    /* Transport- und Wellenform-Buttons als zwei getrennte Raster darstellen. */
     .synth-controls {
         display: grid;
         gap: 8px;
@@ -468,14 +492,15 @@
     .instrument .round {
         width: 100%;
         max-width: 44px;
-        min-height: 44px;
+    }
+    .transport img {
+        width: 20px;
     }
     .waves {
         grid-template-columns: repeat(4, 1fr);
     }
     .waves .pill {
         width: 100%;
-        min-height: 44px;
         font-size: clamp(8px, 2.4vw, 11px);
         gap: 2px;
         padding: 0 3px;
@@ -483,6 +508,7 @@
     .waves img {
         width: 10px;
     }
+    /* Klaviatur auf eine Oktave reduzieren und Tastaturkürzel ausblenden. */
     .keyboard {
         --white-count: 7;
         width: 100%;
@@ -501,6 +527,7 @@
         height: 100px;
         padding-bottom: 12px;
     }
+    /* Sequencer-Überschrift und Anleitung kompakter gestalten. */
     .sequencer {
         padding-block: 22px 32px;
     }
@@ -511,6 +538,7 @@
     .sequencer p {
         margin-top: 16px;
     }
+    /* 16 Steps auf vier Spalten und vier Reihen aufteilen. */
     .steps {
         grid-template-columns: repeat(4, 1fr);
         gap: 14px;
@@ -519,6 +547,7 @@
     .step {
         height: 64px;
     }
+    /* Kompakte Loop- und Tempo-Steuerung sowie Platz für Statusmeldungen. */
     .loop-controls {
         gap: 8px;
         margin-top: 18px;
@@ -534,11 +563,16 @@
     .sequencer .loop-status {
         min-height: 3em;
     }
-    .instrument-note {
-        color: var(--muted);
+}
+
+/* Acht Steps passen ab 600px in eine Reihe. */
+@media (min-width: 600px) and (max-width: 900px) {
+    .steps {
+        grid-template-columns: repeat(8, 1fr);
     }
 }
 
+/* Für besonders schmale Smartphones: seitliche Abstände des Synths weiter reduzieren. */
 @media (max-width: 359px) {
     .play-stage {
         padding-inline: 6px;

@@ -30,21 +30,21 @@
 </header>
 <main id="main">
 <section class="hero home-hero">
-    <canvas class="hero-ascii" aria-hidden="true"></canvas>
+    <video class="hero-ascii" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
     <p class="tagline">the all-in-one synthesizer</p>
     <h1 class="display-title device-title">OP–1</h1>
-    <div class="hero-device"><img class="product" src="assets/device.png" alt="teenage engineering OP–1 field synthesizer" width="3528" height="1250" fetchpriority="high"></div>
-    <a class="scroll" href="#components">components <img class="light-art" src="assets/down.svg" alt="" width="14" height="14"><img class="dark-art" src="assets/down-dark.svg" alt="" width="14" height="14"></a>
+    <div class="hero-device"><img src="assets/device.png" alt="teenage engineering OP–1 field synthesizer" width="3528" height="1250" fetchpriority="high"></div>
+    <a class="scroll" href="#components">components <img src="assets/down.svg" alt="" width="14" height="14"></a>
 </section>
 <section class="components pad" id="components" tabindex="-1">
     <h2 class="display-title">components</h2>
     <div class="diagram">
         <img class="product" src="assets/device.png" alt="teenage engineering OP–1 field synthesizer" width="3528" height="1250">
-        <div class="mobile-markers"><img class="light-art" src="assets/markers.svg" alt="" width="354" height="251"><img class="dark-art" src="assets/markers-dark.svg" alt="" width="354" height="251"></div>
-        <div class="annotation annotation-speaker"><span>internal speaker</span><img class="light-art" src="assets/leader.svg" alt="" width="76" height="1"><img class="dark-art" src="assets/leader-dark.svg" alt="" width="76" height="1"></div>
-        <div class="annotation annotation-volume"><span>volume knob</span><img class="light-art" src="assets/leader.svg" alt="" width="76" height="1"><img class="dark-art" src="assets/leader-dark.svg" alt="" width="76" height="1"></div>
-        <div class="annotation annotation-mic"><span>internal microphone</span><img class="light-art" src="assets/leader-long.svg" alt="" width="91" height="1"><img class="dark-art" src="assets/leader-long-dark.svg" alt="" width="91" height="1"></div>
-        <div class="annotation annotation-meter"><span>level meter / charging indicator</span><img class="light-art" src="assets/leader-side.svg" alt="" width="47" height="1"><img class="dark-art" src="assets/leader-side-dark.svg" alt="" width="47" height="1"></div>
+        <div class="mobile-markers"><img src="assets/markers.svg" alt="" width="354" height="251"></div>
+        <div class="annotation annotation-speaker"><span>internal speaker</span></div>
+        <div class="annotation annotation-volume"><span>volume knob</span></div>
+        <div class="annotation annotation-mic"><span>internal microphone</span></div>
+        <div class="annotation annotation-meter"><span>level meter / charging indicator</span></div>
     </div>
     <ol class="legend">
         <li>01 / internal speaker</li>
@@ -105,9 +105,9 @@
 </div></footer>
 </div>
 </div>
-<dialog class="contact" id="contact" aria-labelledby="contact-title">
-    <form id="contact-form" method="get">
-        <div class="contact-head"><h2 id="contact-title">contact me!</h2><button type="button" id="close-contact" class="round" aria-label="Close contact form"><img src="assets/close.svg" alt="" width="20" height="20"></button></div>
+<dialog class="contact" id="contact" aria-label="Contact form">
+    <form id="contact-form" method="dialog">
+        <div class="contact-head"><h2>contact me!</h2><button type="button" id="close-contact" class="round" aria-label="Close contact form"><img src="assets/close.svg" alt="" width="20" height="20"></button></div>
         <p>This form is a demo. To reach me, <a href="mailto:kyra.bauer@students.fhgr.ch">send an email</a>.</p>
         <label for="name">name*</label>
         <input type="text" id="name" name="name" required>

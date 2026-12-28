@@ -1,26 +1,71 @@
-@import "fonts.css";
+/* Lokale Schriftarten und Schriftschnitte */
+@font-face {
+    font-family: Plex;
+    src: url("assets/plex-300.ttf");
+    font-weight: 300;
+    font-display: swap;
+}
+@font-face {
+    font-family: Plex;
+    src: url("assets/plex-400.ttf");
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: Plex;
+    src: url("assets/plex-500.ttf");
+    font-weight: 500;
+    font-display: swap;
+}
+@font-face {
+    font-family: Plex;
+    src: url("assets/plex-600.ttf");
+    font-weight: 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: Plex;
+    src: url("assets/plex-700.ttf");
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Neue Helvetica Extended";
+    src:
+        local("Helvetica Neue LT Pro 83 Heavy Extended"),
+        local("HelveticaNeueLTPro-HvEx"), local("HelveticaNeueLTStd-HvEx");
+    font-weight: 900;
+    font-stretch: 125%;
+}
+@font-face {
+    font-family: "Archivo Extended";
+    src: url("assets/archivo-extended.woff2") format("woff2");
+    font-weight: 900;
+    font-stretch: 125%;
+    font-display: swap;
+}
 
-/* Reset basic elements across all pages */
+/* Grundreset: vereinheitlicht die Standarddarstellung des Browsers. */
 * {
     box-sizing: border-box;
 }
-p,
-h1,
-h2,
-h3,
-ol,
-pre {
+p, h1, h2, h3, ol, pre {
     margin: 0;
 }
+
 img {
     display: block;
     max-width: 100%;
     height: auto;
 }
+
+/* Links übernehmen die Textfarbe des Elternelements und werden nicht unterstrichen. */
 a {
     color: inherit;
     text-decoration: none;
 }
+
+/* Formularelemente übernehmen die Schrift; Buttons erhalten einen neutralen Grundstil. */
 button, input, textarea {
     font: inherit;
 }
@@ -31,7 +76,7 @@ button {
 }
 
 
-/* Colours and scale from the 1512px design */
+/* Gemeinsame Farben und flexible Seitenabstän de. */
 :root {
     --page: #fff;
     --ink: #101010;
@@ -39,9 +84,9 @@ button {
     --line: #d2d2d2;
     --muted: #595959;
     --accent: #b3ff00;
-    --unit: calc(100vw / 1512);
-    --gutter: 3.96825vw;
+    --gutter: 4vw;
 }
+/* Ersetzt die Farbvariablen, sobald der Dark Mode am HTML-Element aktiviert ist. */
 :root[data-theme="dark"] {
     --page: #101010;
     --ink: #fff;
@@ -49,6 +94,7 @@ button {
     --line: #3a3a3a;
     --muted: #ababab;
 }
+/* Teilt das Browserfenster in den scrollbaren Inhalt und die Navigation unten auf. */
 body {
     margin: 0;
     overflow: hidden;
@@ -59,18 +105,19 @@ body {
     background: var(--page);
     color: var(--ink);
     font:
-        300 max(1rem, calc(18 * var(--unit))) / 1.5 Plex,
+        300 clamp(1rem, 1.2vw, 1.4rem) / 1.5 Plex,
         monospace;
 }
+/* Der Seiteninhalt scrollt separat; die Navigation bleibt dabei sichtbar. */
 .page-content {
-    grid-row: 1;
-    grid-column: 1;
+    grid-area: 1 / 1;
     container-type: size;
     overflow-y: auto;
     scroll-behavior: smooth;
     scroll-padding-block: 12px;
     scrollbar-width: none;
 }
+/* Bei aktiver Lenis-Bibliothek übernimmt diese das weiche Scrollen. */
 .page-content.lenis {
     scroll-behavior: auto;
 }
@@ -79,6 +126,7 @@ body {
     display: none;
 }
 
+/* Mauszeiger für klickbare und deaktivierte Elemente. */
 :where(a[href], button, label[for], input[type="range"]) {
     cursor: pointer;
 }
@@ -86,6 +134,7 @@ body {
     cursor: not-allowed;
     opacity: 0.55;
 }
+/* Zeigt einen Rahmen, wenn ein Element per Tastatur fokussiert wird. */
 :focus-visible {
     outline: 2px solid #4c7000;
     outline-offset: 3px;
@@ -94,6 +143,7 @@ body {
 [data-theme="dark"] :focus-visible {
     outline-color: #b3ff00;
 }
+/* Visuelles Feedback beim Drücken und Überfahren von Buttons und Links. */
 button:not(:disabled):active {
     translate: 0 1px;
 }
@@ -106,9 +156,11 @@ button:not(:disabled):hover,
 .round:not(:disabled):hover {
     box-shadow: inset 0 0 0 1px currentColor;
 }
+/* Einheitlicher seitlicher Innenabstand für die Seitenbereiche. */
 .pad {
     padding-inline: var(--gutter);
 }
+/* Zeigt je nach Farbschema die passende Variante von Icons und Grafiken. */
 .dark-art {
     display: none;
 }
@@ -118,6 +170,7 @@ button:not(:disabled):hover,
 [data-theme="dark"] .dark-art {
     display: block;
 }
+/* Sprunglink zum Hauptinhalt: nur sichtbar, wenn er per Tastatur ausgewählt wird. */
 .skip:not(:focus) {
     position: absolute;
     width: 1px;
@@ -134,6 +187,7 @@ button:not(:disabled):hover,
     background: var(--page);
     padding: 1rem;
 }
+/* Gemeinsame Gestaltung der länglichen und runden Buttons. */
 .pill,
 .round {
     min-height: 44px;
@@ -155,6 +209,7 @@ button:not(:disabled):hover,
     flex: none;
     padding: 0;
 }
+/* Grüne Hervorhebung für Akzent-Buttons, aktive Auswahl und aktuelle Navigationsseite. */
 .accent,
 .pill[aria-pressed="true"],
 .dock [aria-current] {
@@ -163,19 +218,24 @@ button:not(:disabled):hover,
     color: #101010;
 }
 
-/* Shared header, navigation and footer */
+/* Header, Navigation und Footer: gemeinsames Layout für alle Unterseiten. */
 .header {
-    height: calc(80 * var(--unit));
-    min-height: 64px;
+    height: var(--header-height, clamp(64px, 5.3vw, 108px));
     display: flex;
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid var(--ink);
 }
+/* Flexible Headerhöhe für Startseite, Play und About Me; dieselbe Höhe nutzen die Hero-Bereiche. */
+.page-home, .page-play, .page-about {
+    --header-height: clamp(64px, 5.29vw, 108px);
+}
+
 .brand {
     font-size: clamp(1rem, 1.653vw, 2rem);
     font-weight: 400;
 }
+/* Zentrierte Navigationsleiste unten, mit Abstand zum Bildschirmrand. */
 .dock {
     grid-area: 2 / 1;
     justify-self: center;
@@ -189,6 +249,7 @@ button:not(:disabled):hover,
     font-weight: 600;
     white-space: nowrap;
 }
+/* Navigationspunkte als Flexbox nebeneinander anordnen und Listenpunkte entfernen. */
 .dock ul {
     display: flex;
     justify-content: space-between;
@@ -208,6 +269,7 @@ button:not(:disabled):hover,
 .dock :is(a, button):hover:not([aria-current]) {
     background: var(--panel);
 }
+/* Footer mit Trennlinie, Links und Markierung der aktuell geöffneten Rechtsseite. */
 .footer {
     padding-top: 8px;
 }
@@ -226,32 +288,20 @@ button:not(:disabled):hover,
     align-items: center;
     min-height: 44px;
 }
-.footer a:hover,
-.notice-body a:hover {
-    text-decoration: underline;
-}
 .footer [aria-current] {
     text-decoration: underline;
     text-underline-offset: 0.22em;
 }
 
-/* Hero sections */
+/* Hero-Bereiche: grosse Einstiegsbereiche mit gemeinsamem Aufbau. */
 .hero {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    height: calc(902 * var(--unit));
-}
-:is(.page-home, .page-play, .page-about) {
-    --header-height: clamp(64px, 5.29vw, 108px);
-}
-:is(.page-home, .page-play, .page-about) .header {
-    height: var(--header-height);
-}
-:is(.home-hero, .play-hero, .about-hero) {
     container-type: size;
     height: max(0px, calc(100cqh - var(--header-height)));
 }
+/* Gemeinsame Schriftgestaltung der grossen Überschriften. */
 .display-title {
     font-family:
         "Neue Helvetica Extended", "Archivo Extended", "Arial Black", sans-serif;
@@ -260,6 +310,7 @@ button:not(:disabled):hover,
     line-height: 0.93;
     letter-spacing: -0.025em;
 }
+/* Statisches ASCII-Bild als Hintergrund, falls das Video noch nicht oder nicht automatisch läuft. */
 .hero::before {
     position: absolute;
     z-index: -2;
@@ -276,39 +327,36 @@ button:not(:disabled):hover,
     background-color: white;
     filter: invert(1);
 }
-.hero:has(.hero-ascii[data-ready])::before {
-    opacity: 0;
-}
+/* Erst nach dem Laden einblenden, damit der Hintergrund nicht flackert. */
 .hero-ascii {
     position: absolute;
     inset: 0;
     z-index: -2;
     width: 100%;
     height: 100%;
+    object-fit: cover;
     pointer-events: none;
-    opacity: 0.38;
+    opacity: 0;
 }
-[data-theme="dark"] .hero-ascii {
-    opacity: 0.3;
+.hero-ascii.ready {
+    opacity: 1;
 }
+/* Sprunglink zum nächsten Abschnitt unten rechts im Hero. */
 .scroll {
     position: absolute;
     right: var(--gutter);
-    bottom: calc(42 * var(--unit));
+    bottom: 2.8vw;
     min-height: 44px;
     display: flex;
     align-items: center;
     gap: 9px;
     color: var(--muted);
-    font-size: clamp(12px, 1.19vw, 19px);
-}
-.scroll img {
-    width: 14px;
-    height: 14px;
+    font-size: 16px;
 }
 .home-hero .scroll {
     bottom: clamp(4px, 2.25cqh, 30px);
 }
+/* Kleiner Beschreibungstext oben links im Startseiten-Hero. */
 .tagline {
     position: absolute;
     z-index: 1;
@@ -317,6 +365,7 @@ button:not(:disabled):hover,
     font-size: clamp(16px, 1.52vw, 26px);
     letter-spacing: 0.03em;
 }
+/* Grosser OP–1-Schriftzug, horizontal zentriert und an die Hero-Grösse angepasst. */
 .device-title {
     position: absolute;
     bottom: max(6%, 48px);
@@ -327,6 +376,7 @@ button:not(:disabled):hover,
     scale: 1 0.88;
     transform-origin: bottom center;
 }
+/* Gerätebild in der Mitte des Hero-Bereichs platzieren und leicht drehen. */
 .hero-device {
     position: absolute;
     width: min(68cqw, 128cqh);
@@ -338,16 +388,17 @@ button:not(:disabled):hover,
 .hero-device img {
     width: 100%;
 }
-/* Home: components and modes */
+/* Startseite – Components: Produktbild mit Beschriftung der Bauteile. */
 .components {
     background: var(--panel);
-    height: calc(760 * var(--unit));
-    padding-top: calc(108 * var(--unit));
+    height: 50vw;
+    padding-top: 7vw;
     position: relative;
 }
 .components h2 {
     font-size: clamp(30px, 5.16vw, 104px);
 }
+/* Gerätegrafik absolut innerhalb des Components-Bereichs positionieren. */
 .diagram {
     position: absolute;
     inset: 0;
@@ -358,6 +409,7 @@ button:not(:disabled):hover,
     left: 16.72%;
     top: 41.18%;
 }
+/* Beschriftungen der Bauteile über und neben dem Gerätebild platzieren. */
 .annotation {
     position: absolute;
     text-align: center;
@@ -369,7 +421,7 @@ button:not(:disabled):hover,
 }
 .annotation-speaker,
 .annotation-volume {
-    width: calc(99 * var(--unit));
+    width: 6.5vw;
 }
 .annotation-speaker {
     left: 18.65%;
@@ -379,53 +431,60 @@ button:not(:disabled):hover,
 }
 .annotation-mic {
     left: 80.62%;
-    width: calc(145 * var(--unit));
+    width: 9.5vw;
 }
 .annotation-meter {
     left: 85.4%;
     top: 56.45%;
-    width: calc(155 * var(--unit));
+    width: 10vw;
     transform: none;
     text-align: left;
 }
-.annotation img {
+/* Verbindungslinien von den Beschriftungen zu den Bauteilen. */
+.annotation::after {
+    content: "";
+    background: #606060;
     position: absolute;
     left: 50%;
-    top: calc(55 * var(--unit));
-    width: calc(76 * var(--unit));
-    max-width: none;
-    transform: rotate(90deg);
-    transform-origin: left;
+    top: 3.6vw;
+    width: 1px;
+    height: 5vw;
 }
-.annotation-mic img {
-    width: calc(91 * var(--unit));
+[data-theme="dark"] .annotation::after {
+    background: #b8b8b8;
 }
-.annotation-meter img {
+.annotation-mic::after {
+    height: 6vw;
+}
+.annotation-meter::after {
     left: auto;
-    right: calc(100% + 14 * var(--unit));
-    top: calc(12 * var(--unit));
-    width: calc(47 * var(--unit));
-    transform: none;
+    right: calc(100% + 1vw);
+    top: 0.8vw;
+    width: 3.1vw;
+    height: 1px;
 }
+/* Die zusätzliche Legende und Markierungen werden erst auf kleinen Bildschirmen eingeblendet. */
 .legend,
 .mobile-markers {
     display: none;
 }
+/* Startseite – Four Modes: Abstände, Überschrift und zweispaltiges Raster. */
 .modes {
-    padding-top: calc(71 * var(--unit));
-    padding-bottom: calc(64 * var(--unit));
+    padding-top: 5vw;
+    padding-bottom: 4vw;
 }
 .modes h2 {
     font-size: clamp(30px, 3.175vw, 55px);
     line-height: 1.25;
-    margin-bottom: calc(40 * var(--unit));
+    margin-bottom: 2.5vw;
 }
 .modes-grid {
     display: grid;
     grid-template-columns: 1fr 0.965fr;
     align-items: center;
-    gap: calc(72 * var(--unit));
+    gap: 5vw;
 }
+/* Ausschnitt des Gerätebilds als Hintergrund für die vier Modus-Tasten anzeigen. */
 .hardware {
     position: relative;
     overflow: hidden;
@@ -440,6 +499,7 @@ button:not(:disabled):hover,
     left: -5.44%;
     top: -100.84%;
 }
+/* Ring markiert den gewählten Modus; die CSS-Variable bestimmt seine horizontale Position. */
 .ring {
     position: absolute;
     width: 21.05%;
@@ -447,12 +507,14 @@ button:not(:disabled):hover,
     top: 30.63%;
     pointer-events: none;
 }
+/* Vier unsichtbare Klickflächen direkt auf dem Bild. */
 .hotspots {
     position: absolute;
     inset: 17% 0 11%;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
 }
+/* Vier Text-Buttons gleichmässig in einer Reihe verteilen. */
 .mode-tabs {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -463,14 +525,13 @@ button:not(:disabled):hover,
     font-size: clamp(22px, 2.116vw, 38px);
     margin-bottom: 12px;
 }
-/* Four modes: CSS radio buttons */
+/* Moduswahl: Radio-Buttons als klickbare Flächen, ohne sichtbaren Radiokreis. */
 .mode-tabs .pill {
     padding-inline: 4px;
-    min-height: max(44px, calc(48 * var(--unit)));
+    min-height: clamp(44px, 3.2vw, 64px);
     position: relative;
-    cursor: pointer;
 }
-.modes .mode-tabs .mode-input {
+.mode-input {
     appearance: none;
     position: absolute;
     inset: 0;
@@ -483,46 +544,44 @@ button:not(:disabled):hover,
     background: transparent;
     cursor: pointer;
 }
-.modes .hotspots label {
-    cursor: pointer;
-}
-.modes .mode-description {
+/* Alle Beschreibungstexte in derselben Grid-Zelle stapeln und zunächst verbergen. */
+.mode-description {
     display: grid;
 }
-.modes .mode-panel {
+.mode-panel {
     grid-area: 1 / 1;
     visibility: hidden;
 }
+/* Zeigt nur den Text zum aktuell ausgewählten Radio-Button. */
 .modes:has(#mode-synth:checked) #panel-synth,
 .modes:has(#mode-drum:checked) #panel-drum,
 .modes:has(#mode-tape:checked) #panel-tape,
 .modes:has(#mode-mixer:checked) #panel-mixer {
     visibility: visible;
 }
-.modes .mode-tabs .pill:has(.mode-input:checked) {
+/* Gewählten Modus grün markieren; Fokusrahmen für Tastaturbedienung. */
+.mode-tabs .pill:has(.mode-input:checked) {
     background: var(--accent);
     border-color: var(--accent);
     color: #101010;
 }
-.modes .mode-tabs .pill:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-}
-.modes .mode-tabs .pill:has(.mode-input:focus-visible) {
+.mode-tabs .pill:has(.mode-input:focus-visible) {
     outline: 2px solid var(--ink);
     outline-offset: 3px;
 }
+/* Verschiebt den Ring auf dem Gerätebild passend zur Moduswahl. */
 .modes:has(#mode-synth:checked) .ring { --ring-left: 3.07%; }
 .modes:has(#mode-drum:checked) .ring { --ring-left: 27.77%; }
 .modes:has(#mode-tape:checked) .ring { --ring-left: 52.47%; }
 .modes:has(#mode-mixer:checked) .ring { --ring-left: 77.17%; }
 
+/* Startseite – Vorschau: Text und Button zum Playground rechts ausrichten. */
 .preview {
-    padding-block: calc(74 * var(--unit)) calc(110 * var(--unit));
+    padding-block: 5vw 7vw;
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: calc(62 * var(--unit));
+    gap: 4vw;
     text-align: right;
 }
 .preview h2 {
@@ -531,48 +590,48 @@ button:not(:disabled):hover,
 }
 .preview .pill {
     font-size: clamp(18px, 2.447vw, 42px);
-    padding: calc(7 * var(--unit)) calc(36 * var(--unit));
+    padding: 0.5vw 2.4vw;
     line-height: 1.55;
 }
 
+/* About Me – Hero: Schriftzüge und Portrait relativ zur Breite und Höhe des Hero-Bereichs platzieren. */
 .about-title,
 .about-me,
 .portrait {
     position: absolute;
 }
-.about-hero :is(h1, .portrait) {
-    --unit: min(100cqw / 1512, 100cqh / 902);
-}
 .about-title {
     left: -11.666%;
-    top: calc(-30 * var(--unit));
-    font-size: calc(510 * var(--unit));
+    top: max(-2cqw, -3.3cqh);
+    font-size: min(34cqw, 56.5cqh);
     scale: 0.93 1;
     transform-origin: left;
 }
 .about-me {
     left: 50.88%;
-    top: calc(393 * var(--unit));
-    font-size: calc(510 * var(--unit));
+    top: min(26cqw, 43.5cqh);
+    font-size: min(34cqw, 56.5cqh);
     scale: 0.88 1;
     transform-origin: left;
 }
+/* Portrait neben dem Schriftzug positionieren, proportional zuschneiden und abrunden. */
 .portrait {
-    left: max(var(--gutter), calc(50.88% - 760 * var(--unit)));
-    top: calc(485 * var(--unit));
-    width: calc(681 * var(--unit));
+    left: max(var(--gutter), calc(51% - min(50cqw, 84cqh)));
+    top: min(32cqw, 54cqh);
+    width: min(45cqw, 75.5cqh);
     aspect-ratio: 681/411;
     object-fit: cover;
-    object-position: center;
-    border-radius: calc(60 * var(--unit));
+    border-radius: min(4cqw, 6.6cqh);
 }
+/* About Me – Biografie: zweispaltiges Raster für Name und Beschreibungstext. */
 .bio {
-    padding-block: calc(80 * var(--unit)) calc(56 * var(--unit));
+    padding-block: 5vw 4vw;
     display: grid;
-    grid-template-columns: calc(550 * var(--unit)) minmax(0, calc(681 * var(--unit)));
-    gap: calc(44 * var(--unit));
+    grid-template-columns: minmax(0, 40%) minmax(0, 50%);
+    gap: 3vw;
     background: var(--panel);
 }
+/* Schriftgestaltung der persönlichen Angaben; Abstand zwischen Textabsätzen. */
 .identity h2 {
     font-size: clamp(18px, 1.72vw, 31px);
     font-weight: 500;
@@ -586,20 +645,21 @@ button:not(:disabled):hover,
     margin-top: 1.5em;
 }
 
-/* Legal and privacy pages */
+/* Legal Notice und Privacy Policy: Titelbereich und lesbare Textspalte. */
 .notice-title {
     background: var(--panel);
-    padding-block: calc(44 * var(--unit));
+    padding-block: 3vw;
 }
 .notice-title h1 {
     font-size: clamp(38px, 5.29vw, 90px);
     line-height: 1.2;
     font-weight: 700;
 }
+/* Textbreite begrenzen, Spalte zentrieren und Absätze gliedern. */
 .notice-body {
     width: min(55.56vw, 55rem);
     margin: 0 auto;
-    padding-block: calc(48 * var(--unit));
+    padding-block: 3vw;
 }
 .notice-body section + section {
     margin-top: 32px;
@@ -614,7 +674,7 @@ button:not(:disabled):hover,
     overflow-wrap: anywhere;
 }
 
-/* Contact dialog */
+/* Kontaktfenster: Position, Grösse und grüne Hintergrundfarbe des Dialogs. */
 .contact {
     position: fixed;
     inset: 110px var(--gutter) auto auto;
@@ -628,12 +688,14 @@ button:not(:disabled):hover,
     color: #101010;
     box-shadow: 0 12px 30px #0002;
 }
+/* Dunkler Fokusrahmen auf dem grünen Formular und abgedunkelter Hintergrund hinter dem Dialog. */
 .contact :focus-visible {
     outline-color: #101012;
 }
 .contact::backdrop {
     background: rgb(16 16 16 / 0.6);
 }
+/* Formularfelder als Grid und Kopf- sowie Aktionsbereich als Flexbox anordnen. */
 .contact form {
     display: grid;
     gap: 22px;
@@ -649,6 +711,7 @@ button:not(:disabled):hover,
     font-size: 26px;
     font-weight: 500;
 }
+/* Hinweise und Links im Formular lesbar formatieren. */
 .contact p {
     font-size: 14px;
     overflow-wrap: anywhere;
@@ -662,8 +725,8 @@ button:not(:disabled):hover,
     border: 0;
     color: #101010;
 }
+/* Beschriftungen, Eingabefelder und Textarea für das Kontaktformular gestalten. */
 .contact label {
-    display: grid;
     font-size: 16px;
 }
 .contact :is(input, textarea) {
@@ -679,6 +742,7 @@ button:not(:disabled):hover,
 .contact textarea {
     resize: vertical;
 }
+/* Hinweis zu Pflichtfeldern, Test-Button und Statusmeldung gestalten. */
 .contact-actions small {
     font-size: 11px;
     font-weight: 400;
@@ -692,17 +756,18 @@ button:not(:disabled):hover,
     min-height: 1.5em;
 }
 
-/* Mobile layout */
+/* Mobile Ansicht bis 900px: überschreibt die Regeln für grosse Bildschirme. */
 @media (max-width: 900px) {
+    /* Kleinere Skalierung und seitliche Abstände für Smartphones. */
     :root {
         --gutter: clamp(16px, 6vw, 24px);
-        --unit: calc(100vw / 402);
     }
     body {
         font-size: 14px;
     }
+    /* Header und Schriftzug für kleine Bildschirme anpassen. */
     .header {
-        height: 138px;
+        height: var(--header-height, 138px);
         align-items: flex-end;
         padding-bottom: 16px;
         border: 0;
@@ -722,6 +787,7 @@ button:not(:disabled):hover,
     .brand span {
         display: block;
     }
+    /* Navigation und Footer für die schmalere Bildschirmbreite anpassen. */
     .dock {
         width: min(440px, calc(100% - 2 * var(--gutter)));
         font-size: clamp(11px, 3.24vw, 13px);
@@ -735,10 +801,12 @@ button:not(:disabled):hover,
         padding-top: 24px;
         padding-bottom: 24px;
     }
+    /* Sprunglink und Desktop-Beschriftungen auf Smartphones ausblenden. */
     .scroll,
     .annotation {
-        display: none !important;
+        display: none;
     }
+    /* Startseiten-Hero: Beschreibung, Titel und Gerätebild für kleine Bildschirme skalieren. */
     .tagline {
         font-size: 14px;
     }
@@ -750,6 +818,7 @@ button:not(:disabled):hover,
         top: 42%;
         width: min(88cqw, 137cqh);
     }
+    /* Components: Höhe flexibel machen und die Grafik unterhalb des Titels anzeigen. */
     .components {
         height: auto;
         padding-top: 24px;
@@ -768,6 +837,7 @@ button:not(:disabled):hover,
         left: 0;
         top: 23.14%;
     }
+    /* Mobile Markierungen und zweispaltige Legende anstelle der Desktop-Beschriftungen anzeigen. */
     .mobile-markers {
         display: block;
         position: absolute;
@@ -791,6 +861,7 @@ button:not(:disabled):hover,
         align-items: center;
         padding-left: 10px;
     }
+    /* Four Modes: auf dem Smartphone Bild und Text untereinander anordnen. */
     .modes {
         padding-block: 28px 48px;
         min-height: 474px;
@@ -809,6 +880,7 @@ button:not(:disabled):hover,
     .mode-description h3 {
         font-size: 14px;
     }
+    /* Vorschau-Text und Playground-Button untereinander rechts ausrichten. */
     .preview {
         padding-block: 24px;
         display: grid;
@@ -826,6 +898,7 @@ button:not(:disabled):hover,
         padding-inline: 16px;
     }
 
+    /* About Me: Titel, Portrait und ME-Schriftzug als Grid untereinander anordnen. */
     .about-hero {
         display: grid;
         align-content: center;
@@ -859,6 +932,7 @@ button:not(:disabled):hover,
         scale: 1.1 1;
         transform-origin: right;
     }
+    /* Biografie einspaltig anzeigen und doppelte Angaben ausblenden. */
     .bio {
         display: block;
         background: var(--page);
@@ -868,6 +942,7 @@ button:not(:disabled):hover,
         display: none;
     }
 
+    /* Rechtsseiten: kleinere Titel und Textspalten über die verfügbare Breite. */
     .notice-title {
         padding-block: 26px;
     }
@@ -881,6 +956,7 @@ button:not(:disabled):hover,
     .notice-body h2 {
         font-size: 16px;
     }
+    /* Kontaktfenster mittig platzieren und Abstände für Mobilgeräte verkleinern. */
     .contact {
         inset: 0;
         margin: auto;
@@ -896,7 +972,11 @@ button:not(:disabled):hover,
     }
 }
 
+/* Weniger Bewegung: deaktiviert das Video, weiches Scrollen und die Klick-Verschiebung. */
 @media (prefers-reduced-motion: reduce) {
+    .hero-ascii {
+        display: none;
+    }
     .page-content {
         scroll-behavior: auto;
     }

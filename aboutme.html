@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="vendor/lenis/lenis.css">
 <script src="vendor/lenis/lenis.min.js" defer></script>
 <script src="motion.js" defer></script>
-
 </head>
+
 <body class="page-about">
 <a class="skip" href="#main">Skip to content</a>
 <nav class="dock" aria-label="Main navigation">
@@ -31,21 +31,23 @@
 </header>
 <main id="main">
 <section class="hero about-hero">
-    <canvas class="hero-ascii" aria-hidden="true"></canvas>
+    <video class="hero-ascii" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
     <h1 class="display-title">
         <span class="about-title">about</span>
         <span class="about-me">me</span>
     </h1>
-    <img class="portrait" src="assets/about-portrait.png" alt="Kyra" width="1024" height="768" fetchpriority="high">
+    <img class="portrait" src="assets/about-portrait.png" alt="Portrait of Kyra" width="1024" height="768">
 </section>
+
 <section class="bio pad">
     <div class="identity"><h2>kyra<br>student + music producer</h2><p>module interactive media<br>independent student project</p></div>
     <div class="bio-text">
-        <p>I’m Kyra, a student and music producer. Music is a big part of my life. I can spend hours shaping a sound or figuring out how a track was made.</p>
-        <p>The OP-1 has been on my wishlist for a while. Its mix of synths, sampling, and tape recording makes me curious to try a different way of making music. I’d love to own one someday.</p>
-        <p>This website was created for the Interactive Media module as part of my studies. It’s an independent student project and a tribute to the OP-1.</p>
+        <p>I’m kyra, a student and music producer. music is a big part of my life. i can spend hours shaping a sound or figuring out how a track was made.</p>
+        <p>the op-1 has been on my wishlist for a while. its mix of synths, sampling, and tape recording makes me curious to try a different way of making music. i’d love to own one someday.</p>
+        <p>this website was created for the interactive media module as part of my studies. it’s an independent student project and a tribute to the OP-1.</p>
     </div>
 </section>
+
 </main>
 <footer class="footer pad"><div>
     <a href="legal-notice.html">legal notice</a>
@@ -53,9 +55,9 @@
 </div></footer>
 </div>
 </div>
-<dialog class="contact" id="contact" aria-labelledby="contact-title">
-    <form id="contact-form" method="get">
-        <div class="contact-head"><h2 id="contact-title">contact me!</h2><button type="button" id="close-contact" class="round" aria-label="Close contact form"><img src="assets/close.svg" alt="" width="20" height="20"></button></div>
+<dialog class="contact" id="contact" aria-label="Contact form">
+    <form id="contact-form" method="dialog">
+        <div class="contact-head"><h2>contact me!</h2><button type="button" id="close-contact" class="round" aria-label="Close contact form"><img src="assets/close.svg" alt="" width="20" height="20"></button></div>
         <p>This form is a demo. To reach me, <a href="mailto:kyra.bauer@students.fhgr.ch">send an email</a>.</p>
         <label for="name">name*</label>
         <input type="text" id="name" name="name" required>
